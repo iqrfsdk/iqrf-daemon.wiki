@@ -51,12 +51,12 @@ Properties must not be the special JSON object in response. Lets have:
 ```json
 {
   "dpa": {
-  	"mid": 2,
-  	"dpaReq": {
+    "mid": 2,
+    "dpaReq": {
       "thermometer": {
         "addr": 0,
         "cmd": "READ",
-        "hwpid": 0xffff
+        "hwpid": "0xffff"
       },
       "props": {
         "timeout": 200,
@@ -72,19 +72,19 @@ Possible response
 ```json
 {
   "dpa": {
-  	"mid": 2
+    "mid": 2,
     "dpaResp": {
       "status": "ok",
       "thermometer": {
         "addr": 0,
         "cmd": "READ",
-        "hwpid": 0xffff,
+        "hwpid": "0xffff",
         "temperature": 23.0
       },
       "props": {
         "timeout": 200,
-        "rawReq": 00.00.0a.00.ff.ff,
-        "rawResp": 00.00.0a.80.00.00.00.00.17.70.01
+        "rawReq": "00.00.0a.00.ff.ff",
+        "rawResp": "00.00.0a.80.00.00.00.00.17.70.01"
       } 
     } 
   }
@@ -95,17 +95,17 @@ Or
 ```json
 {
   "dpa": {
-  	"mid": 2
+  "mid": 2,
     "dpaResp": {
       "status": "ok",
       "thermometer": {
         "addr": 0,
         "cmd": "READ",
-        "hwpid": 0xffff,
-        "temperature": 23.0
+        "hwpid": "0xffff",
+        "temperature": 23.0,
         "timeout": 200,
-        "rawReq": 00.00.0a.00.ff.ff,
-        "rawResp": 00.00.0a.80.00.00.00.00.17.70.01
+        "rawReq": "00.00.0a.00.ff.ff",
+        "rawResp": "00.00.0a.80.00.00.00.00.17.70.01"
       }
     } 
   }
