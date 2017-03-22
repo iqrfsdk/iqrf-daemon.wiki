@@ -1,4 +1,5 @@
 # JSON STRUCTURE EXAMPLES for DPA
+*under construction*
 
 Examples derived from the proposal document JsonStructureDpa.
 
@@ -11,8 +12,8 @@ periphery/device type (ptype) : raw
 ```json
 {
   "dpa": {
-  	"mid": 1,
-  	"dpaReq": {
+    "mid": 1,
+    "dpaReq": {
       "raw": {
         "rawReq": "00.00.06.03.ff.ff"
       },
@@ -31,7 +32,7 @@ periphery/device type: raw
 ```json
 {
   "dpa": {
-  	"mid": 1,
+    "mid": 1,
     "dpaResp": {
       "status": "ok",
       "raw": {
@@ -54,12 +55,12 @@ periphery/device type: thermometer
 ```json
 {
   "dpa": {
-  	"mid": 2,
-  	"dpaReq": {
+    "mid": 2,
+    "dpaReq": {
       "thermometer": {
         "addr": 0,
         "cmd": "READ",
-        "hwpid": 0xffff
+        "hwpid": "0xffff"
       },
       "props": {
         "timeout": 200,
@@ -78,19 +79,19 @@ periphery/device type: thermometer
 ```json
 {
   "dpa": {
-  	"mid": 2
+    "mid": 2,
     "dpaResp": {
       "status": "ok",
       "thermometer": {
         "addr": 0,
         "cmd": "READ",
-        "hwpid": 0xffff,
+        "hwpid": "0xffff",
         "temperature": 23.0
       },
       "props": {
         "timeout": 200,
-        "rawReq": 00.00.0a.00.ff.ff,
-        "rawResp": 00.00.0a.80.00.00.00.00.17.70.01
+        "rawReq": "00.00.0a.00.ff.ff",
+        "rawResp": "00.00.0a.80.00.00.00.00.17.70.01"
       } 
     } 
   }
@@ -158,7 +159,7 @@ message type: propResp
 ```json
 {
   "dpb": {
-  	"parseError": "Unknown category type: dpb"
+    "parseError": "Unknown category type: dpb"
   }
 }
 ```
@@ -168,9 +169,9 @@ message type: propResp
 ```json
 {
   "dpa": {
- 	"dpbReq": {
-  		"parseError": "Unknown message type: dpbReq"
-  	}
+    "dpbReq": {
+      "parseError": "Unknown message type: dpbReq"
+    }
   }
 }
 ```
