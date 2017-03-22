@@ -1,4 +1,5 @@
 # JSON STRUCTURE for DPA
+*under construction*
 
 This category is used for main purpose of the daemon: performing DPA requests and getting back DPA responses. 
 It is possible dynamically set properties of the responses.
@@ -10,7 +11,7 @@ Descriptive form
   "ctype": "dpa",
   "dpa": {
      "mid": "|MID|",
-     "type": "|DPA|"
+     "type": "|DPA|",
      "|DPA|": {
      } 
   }
@@ -48,12 +49,12 @@ Descriptive form
   "ctype": "dpa",
   "dpa": {
     "mid": "|MID|",
-    "type": "dpaReq"
+    "type": "dpaReq",
     "dpaReq": {
-      "ptype": "|PERF|"
+      "ptype": "|PERF|",
       "|PERF|": {
         "...": "..."
-      }
+      },
       "props": {
       } 
     } 
@@ -70,7 +71,7 @@ Packed form
     "dpaReq": {
       "|PERF|": {
         "...": "..."
-      }
+      },
       "props": {
       } 
     } 
@@ -113,10 +114,10 @@ Descriptive form
   "ctype": "dpa",
   "dpa": {
     "mid": "|MID|",
-    "type": "dpaResp"
+    "type": "dpaResp",
     "dpaResp": {
       "status": "|STATUS|",
-      "ptype": "|PERF|"
+      "ptype": "|PERF|",
       "|PERF|": {
         "...": "..."
       }
@@ -156,7 +157,7 @@ Descriptive form
   "ctype": "dpa",
   "mid": "|MID|",
   "dpa": {
-     "type": "propReq"
+     "type": "propReq",
      "props": {
        "timeout": "|TIMEOUT|",
        "echoprops": "|ECHOPROPS|",
@@ -164,10 +165,10 @@ Descriptive form
        "retRawResp": "|RETRAWREQ|",
        "retRawConfirm": "|RETRAWCONFIRM|",
        "retTimestampReqIn": "|RETTIMESTAMPREQIN|",
-       "retTimestampReqOut": |RETTIMESTAMPREQOUT|,
-       "retTimestampRespIn": |RETTIMESTAMPRESPIN|,
-       "retTimestampRespOut": |RETTIMESTAMPRESPOUT|,
-       "retTimestampConf": |RETTIMESTAMPCONFIRM|,
+       "retTimestampReqOut": "|RETTIMESTAMPREQOUT|",
+       "retTimestampRespIn": "|RETTIMESTAMPRESPIN|",
+       "retTimestampRespOut": "|RETTIMESTAMPRESPOUT|",
+       "retTimestampConf": "|RETTIMESTAMPCONFIRM|",
        "timeFormat": "|TIMEFORMAT|",
        "rawFormat": "|RAWFORMAT|"
      } 
@@ -189,10 +190,10 @@ Packed form
          "retRawResp": "|RETRAWREQ|",
          "retRawConfirm": "|RETRAWCONFIRM|",
          "retTimestampReqIn": "|RETTIMESTAMPREQIN|",
-         "retTimestampReqOut": |RETTIMESTAMPREQOUT|,
-         "retTimestampRespIn": |RETTIMESTAMPRESPIN|,
-         "retTimestampRespOut": |RETTIMESTAMPRESPOUT|,
-         "retTimestampConf": |RETTIMESTAMPCONFIRM|,
+         "retTimestampReqOut": "|RETTIMESTAMPREQOUT|",
+         "retTimestampRespIn": "|RETTIMESTAMPRESPIN|",
+         "retTimestampRespOut": "|RETTIMESTAMPRESPOUT|",
+         "retTimestampConf": "|RETTIMESTAMPCONFIRM|",
          "timeFormat": "|TIMEFORMAT|",
          "rawFormat": "|RAWFORMAT|"
       }  
@@ -212,16 +213,16 @@ Decriptive form
   "ctype": "dpa",
   "dpa": {
     "mid": "|MID|",
-    "type": "propResp"
+    "type": "propResp",
     "props": {
        "retRawReq": "|RETRAWREQ|",
        "retRawResp": "|RETRAWREQ|",
        "retRawConfirm": "|RETRAWCONFIRM|",
        "retTimestampReqIn": "|RETTIMESTAMPREQIN|",
-       "retTimestampReqOut": |RETTIMESTAMPREQOUT|,
-       "retTimestampRespIn": |RETTIMESTAMPRESPIN|,
-       "retTimestampRespOut": |RETTIMESTAMPRESPOUT|,
-       "retTimestampConf": |RETTIMESTAMPCONFIRM|,
+       "retTimestampReqOut": "|RETTIMESTAMPREQOUT|",
+       "retTimestampRespIn": "|RETTIMESTAMPRESPIN|",
+       "retTimestampRespOut": "|RETTIMESTAMPRESPOUT|",
+       "retTimestampConf": "|RETTIMESTAMPCONFIRM|",
        "timeFormat": "|TIMEFORMAT|",
        "rawFormat": "|RAWFORMAT|"
     } 
@@ -241,10 +242,10 @@ Packed form
        "retRawResp": "|RETRAWREQ|",
        "retRawConfirm": "|RETRAWCONFIRM|",
        "retTimestampReqIn": "|RETTIMESTAMPREQIN|",
-       "retTimestampReqOut": |RETTIMESTAMPREQOUT|,
-       "retTimestampRespIn": |RETTIMESTAMPRESPIN|,
-       "retTimestampRespOut": |RETTIMESTAMPRESPOUT|,
-       "retTimestampConf": |RETTIMESTAMPCONFIRM|,
+       "retTimestampReqOut": "|RETTIMESTAMPREQOUT|",
+       "retTimestampRespIn": "|RETTIMESTAMPRESPIN|",
+       "retTimestampRespOut": "|RETTIMESTAMPRESPOUT|",
+       "retTimestampConf": "|RETTIMESTAMPCONFIRM|",
        "timeFormat": "|TIMEFORMAT|",
        "rawFormat": "|RAWFORMAT|"
       }
