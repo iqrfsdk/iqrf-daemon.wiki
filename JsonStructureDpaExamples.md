@@ -103,23 +103,23 @@ message type: propReq
 ```json
 {
   "dpa": {
-  "mid": 3,
+    "mid": 3,
     "propReq": {
-     	"props": {
-       		"timeout": 300,
-       		"echoProps": false,
-       		"retRawReq": false,
-       		"retRawResp": false,
-       		"retRawConfirm": false,
-       		"retTimestampReqIn": false,
-       		"retTimestampReqOut": false,
-       		"retTimestampResIn": false,
-       		"retTimestampResOut": false,
-       		"retTimestampConf": false,
-       		"timeFormat": "yy.mm.dd hh:mm:ss",
-       		"rawFormat": "xx.",
-     	}	 
-  	}
+      "props": {
+        "timeout": 300,
+        "echoProps": false,
+        "retRawReq": false,
+        "retRawResp": false,
+        "retRawConfirm": false,
+        "retTimestampReqIn": false,
+        "retTimestampReqOut": false,
+        "retTimestampResIn": false,
+        "retTimestampResOut": false,
+        "retTimestampConf": false,
+        "timeFormat": "yy.mm.dd hh:mm:ss",
+        "rawFormat": "xx."
+      } 
+    }
   }
 }
 ```
@@ -130,23 +130,23 @@ message type: propResp
 ```json
 {
   "dpa": {
-  	"mid": 3,
+    "mid": 3,
     "propResp": {
-     	"props": {
-       		"timeout": 300,
-       		"echoProps": false,
-       		"retRawReq": false,
-       		"retRawResp": false,
-       		"retRawConfirm": false,
-       		"retTimestampReqIn": false,
-       		"retTimestampReqOut": false,
-       		"retTimestampResIn": false,
-       		"retTimestampResOut": false,
-       		"retTimestampConf": false,
-       		"timeFormat": "yy.mm.dd hh:mm:ss",
-       		"rawFormat": "xx.",
-     	}	 
-  	}
+      "props": {
+        "timeout": 300,
+        "echoProps": false,
+        "retRawReq": false,
+        "retRawResp": false,
+        "retRawConfirm": false,
+        "retTimestampReqIn": false,
+        "retTimestampReqOut": false,
+        "retTimestampResIn": false,
+        "retTimestampResOut": false,
+        "retTimestampConf": false,
+        "timeFormat": "yy.mm.dd hh:mm:ss",
+        "rawFormat": "xx."
+      } 
+    }
   }
 }
 ```

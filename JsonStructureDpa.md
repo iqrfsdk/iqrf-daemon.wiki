@@ -177,6 +177,7 @@ Descriptive form
 
 Packed form
 
+```json
 {
   "dpa": {
     "mid": "|MID|",
@@ -198,7 +199,7 @@ Packed form
     }
   }
 }
-
+```
 
 ## propResp
 
@@ -264,14 +265,17 @@ A parse error is responded on the layer above and returned to the sender with th
 
 ### Category level
 
+```json
 {
   "dpb": {
     "parseError": "|PARSEERROR|"
   }
 }
+```
 
 ### Message type level
 
+```json
 {
   "dpa": {
   "dpbReq": {
@@ -279,9 +283,11 @@ A parse error is responded on the layer above and returned to the sender with th
     }
   }
 }
+```
 
 ### Periphery level
 
+```json
 {
   "dpa": {
     "dpaReq": {
@@ -291,6 +297,7 @@ A parse error is responded on the layer above and returned to the sender with th
     }
   }
 }
+```
 
 See JsonStructureDpaExamples.md for actual examples.
 
