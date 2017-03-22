@@ -20,8 +20,8 @@ Some points to reflect on more.
   "dpa": {
      "mid": "|MID|",
      "ver": "|VER|",
-     "rtopic": "|RTOPIC|"
-     "type": "|DPA|"
+     "rtopic": "|RTOPIC|",
+     "type": "|DPA|",
      "|DPA|": {
      } 
   }
