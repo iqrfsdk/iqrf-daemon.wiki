@@ -1,17 +1,14 @@
-IQRF JSON for DPA
-=================
+# JSON STRUCTURE EXAMPLES for DPA
 
 Examples derived from the proposal document JsonStructureDpa.
-Some fields were slightly renamed, some added.
 
-
-Messages examples
------------------
+## Messages examples
 
 message category (ctype) : dpa
 message type (type) : dpaReq
 periphery/device type (ptype) : raw
 
+```json
 {
   "dpa": {
   	"mid": 1,
@@ -25,15 +22,16 @@ periphery/device type (ptype) : raw
     } 
   }
 }
-
+```
 
 message category: dpa
 message type: dpaResp
 periphery/device type: raw
 
+```json
 {
   "dpa": {
-  	"mid":1,
+  	"mid": 1,
     "dpaResp": {
       "status": "ok",
       "raw": {
@@ -47,15 +45,16 @@ periphery/device type: raw
     } 
   }
 }
-
+```
 
 message category: dpa
 message type: dpaReq
 periphery/device type: thermometer
 
+```json
 {
   "dpa": {
-  	"mid":2,
+  	"mid": 2,
   	"dpaReq": {
       "thermometer": {
         "addr": 0,
@@ -70,15 +69,16 @@ periphery/device type: thermometer
     }
   }
 }
-
+```
 
 message category: dpa
 message type: dpaResp
 periphery/device type: thermometer
 
+```json
 {
   "dpa": {
-  	"mid":2
+  	"mid": 2
     "dpaResp": {
       "status": "ok",
       "thermometer": {
@@ -95,14 +95,15 @@ periphery/device type: thermometer
     } 
   }
 }
-
+```
 
 message category: dpa
 message type: propReq
 
+```json
 {
   "dpa": {
-  "mid":3,
+  "mid": 3,
     "propReq": {
      	"props": {
        		"timeout": 300,
@@ -119,15 +120,17 @@ message type: propReq
        		"rawFormat": "xx.",
      	}	 
   	}
+  }
 }
-
+```
 
 message category: dpa
 message type: propResp
 
+```json
 {
   "dpa": {
-  	"mid":3,
+  	"mid": 3,
     "propResp": {
      	"props": {
        		"timeout": 300,
@@ -144,22 +147,25 @@ message type: propResp
        		"rawFormat": "xx.",
      	}	 
   	}
+  }
 }
+```
 
+# Handling of the errors
 
-Handling errors
----------------
+## Category level
 
-1. level
-
+```json
 {
   "dpb": {
   	"parseError": "Unknown category type: dpb"
   }
 }
+```
 
-2. level
+## Message type level
 
+```json
 {
   "dpa": {
  	"dpbReq": {
@@ -167,9 +173,11 @@ Handling errors
   	}
   }
 }
+```
 
-3.level
+## Periphery level
 
+```json
 {
   "dpa": {
     "dpaReq": {
@@ -179,3 +187,4 @@ Handling errors
     }
   }
 }
+```

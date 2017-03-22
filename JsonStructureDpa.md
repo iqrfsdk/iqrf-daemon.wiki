@@ -1,39 +1,55 @@
-# JSON STRUCTURE DPA
+# JSON STRUCTURE for DPA
 
-This category is used for main purpose of the daemon: performing DPA requests and getting back DPA responses. It is possible dynamically set properties of the responses. *TODO: required at all? Shouldn't be just a matter of static configuration of serializer component?*
+This category is used for main purpose of the daemon: performing DPA requests and getting back DPA responses. 
+It is possible dynamically set properties of the responses.
+
+Descriptive form
 
 ```json
 {
   "ctype": "dpa",
   "dpa": {
      "mid": "|MID|",
-     "ver": "|VER|",
-     "rtopic": "|RTOPIC|"
      "type": "|DPA|"
      "|DPA|": {
      } 
   }
 }
 ```
+
+Packed form
+
+```json
+{
+  "dpa": {
+     "mid": "|MID|",
+     "|DPA|": {
+     } 
+  }
+}
+```
+
 **mid** (optional) is the message id unique for a sender. If used in JsonRequest, it is repated by counterpart JsonResponse.
-**ver** (optional) is identification of expected parser. The daemon may used it to select appropriate serializer component.
-**rtopic** (optional) is string to be used to address JsonResponse. For example to form a topic in case of MQTT messaging.  
 **type** (mandatory) is type of DPA message:
 
-- dpareq
-- dpares
-- propreq
-- propres
+- dpaReq
+- dpaResp
+- propReq
+- propResp
 
-## dpareq
+
+## dpaReq
 It is JsonRequest used to send DPA request to the daemon. The daemon parse the content and execute the DPA request.
+
+Descriptive form
  
 ```json
 {
   "ctype": "dpa",
   "dpa": {
-    "type": "dpareq"
-    "dpareq": {
+    "mid": "|MID|",
+    "type": "dpaReq"
+    "dpaReq": {
       "ptype": "|PERF|"
       "|PERF|": {
         "...": "..."
@@ -44,14 +60,35 @@ It is JsonRequest used to send DPA request to the daemon. The daemon parse the c
   }
 }
 ```
+
+Packed form
+
+```json
+{
+  "dpa": {
+    "mid": "|MID|",
+    "dpaReq": {
+      "|PERF|": {
+        "...": "..."
+      }
+      "props": {
+      } 
+    } 
+  }
+}
+```
+
 **ptype** (mandatory) is perifery(device) specification and perifery specific data.
 **props** (optional) is properties set use for this particular request. See description in dedicated chapter bellow.
 
+
 ### ptype
 
-The item **ptype** differentiates required periphery. Underlying object is specific for the periphery and depends on the implementation. The daemon support adopting and thus enlarging specific Serializer component. In this way it is possible to add user specific periphery or modify existing one.  
+The item **ptype** differentiates required periphery. Underlying object is specific for the periphery or device 
+and depends on the implementation. The daemon support adopting and thus enlarging specific Serializer component. 
+In this way it is possible to add user specific periphery, device or modify existing one.  
 
-Predefined suported perf (standard peripheries):
+Predefined supported perf (standard peripheries):
 
 - Raw
 - Thermometer
@@ -64,53 +101,21 @@ Predefined suported perf (standard peripheries):
 **Raw** is used for unspecified periphery. It passes just raw DPA message to be executed.
 
 
-```json
-{
-  "ctype": "dpa",
-  "dpa": {
-    "type": "dpareq"
-    "dpareq": {
-      "ptype": "Raw"
-      "Raw": {
-        "Request": "00 00 06 03 ff ff"
-      }
-      "props": {
-        "timeout": 200
-      } 
-    } 
-  }
-}
-```
-**Thermometer** is used for Thermometer periphery
+## dpaResp
+
+It is JsonResponse used to send DPA response from the daemon. It can be a DPA response to a previous DPA request 
+or asynchronous DPA response from IQRF network.
+
+Descriptive form
 
 ```json
 {
   "ctype": "dpa",
   "dpa": {
-    "type": "dpareq"
-    "dpareq": {
-      "ptype": "Thermometer"
-      "Thermometer": {
-        "Addr": 0,
-        "Comd": "READ"        
-      }
-    } 
-  }
-}
-```
-TODO others
-
-## dpares
-It is JsonResponse used to send DPA response from the daemon. It can be a DPA response to a previous DPA request or asynchronous DPA response from IQRF network.
-TODO distinguish asynchronous
-
-```json
-{
-  "ctype": "dpa",
-  "dpa": {
-    "type": "dpares"
-    "dpares": {
-      "status": "OK"
+    "mid": "|MID|",
+    "type": "dpaResp"
+    "dpaResp": {
+      "status": "|STATUS|",
       "ptype": "|PERF|"
       "|PERF|": {
         "...": "..."
@@ -120,168 +125,172 @@ TODO distinguish asynchronous
 }
 ```
 
-**status** is result of response TODO list possible values
-**ptype** differentiates the periphery. Underlying object is specific for the periphery and depends on the implementation. It differs from original request as it obviously holds some data to be returned. It is possible to influence detailness of response parameters via properties (see bellow). For example:
+Packed form
 
-This JsonRequest
 ```json
 {
-  "ctype": "dpa",
   "dpa": {
-    "type": "dpareq"
-    "dpareq": {
-      "status": "OK"
-      "ptype": "Thermometer"
-      "Thermometer": {
-        "Addr": 0,
-        "Comd": "READ",
+    "mid": "|MID|",
+    "dpaResp": {
+      "status": "|STATUS|",
+      "|PERF|": {
+        "...": "..."
       }
-      "props": {
-        "timeout": 200
-        "retRawReq": true,
-        "retRawResp": true,
-      } 
     } 
   }
 }
 ```
 
-is responded by this JsonResponse:
-```json
-{
-  "ctype": "dpa",
-  "dpa": {
-    "type": "dpareq"
-    "dpareq": {
-      "status": "OK"
-      "ptype": "Thermometer"
-      "Thermometer": {
-        "Addr": 0,
-        "Comd": "READ",
-        "Temperature": 23.0        
-      }
-      "props": {
-        "timeout": 200
-        "rawReq": 00 00 0a 00 ff ff,
-        "rawResp": 00 00 0a 80 00 00 00 00 17 70 01
-      } 
-    } 
-  }
-}
-```
+**status** is result of response
+**ptype** differentiates the periphery. Underlying object is specific for the periphery and depends on the implementation. It differs from original request as it obviously holds some data to be returned. It is possible to influence detailness of response parameters via properties (see bellow).
 
-## propreq
+
+## propReq
+
 It is JsonRequest used to send to daemon to set default properties of returned DPA responses.
-TODO: required at all? Shouldn’t be just a matter of static configuration of parsers/encoders?
+
+Descriptive form
+
 ```json
 {
   "ctype": "dpa",
+  "mid": "|MID|",
   "dpa": {
-     "type": "propreq"
+     "type": "propReq"
      "props": {
-       "timeout": 300,
-       "echoprops": false,
-       "retRawReq": false,
-       "retRawResp": false,
-       "retRawConfirm": false,
-       "retTimestampReqIn": false,
-       "retTimestampReqOut": false,
-       "retTimestampResIn": false,
-       "retTimestampResOut": false,
-       "retTimestampConf": false,
-       "timeFormat": "yy.mm.dd hh:mm:ss",
-       "rawFormat": "xx.",
+       "timeout": "|TIMEOUT|",
+       "echoprops": "|ECHOPROPS|",
+       "retRawReq": "|RETRAWREQ|",
+       "retRawResp": "|RETRAWREQ|",
+       "retRawConfirm": "|RETRAWCONFIRM|",
+       "retTimestampReqIn": "|RETTIMESTAMPREQIN|",
+       "retTimestampReqOut": |RETTIMESTAMPREQOUT|,
+       "retTimestampRespIn": |RETTIMESTAMPRESPIN|,
+       "retTimestampRespOut": |RETTIMESTAMPRESPOUT|,
+       "retTimestampConf": |RETTIMESTAMPCONFIRM|,
+       "timeFormat": "|TIMEFORMAT|",
+       "rawFormat": "|RAWFORMAT|"
      } 
   }
 }
 ```
 
-TODO describe properties items, specify formats
+Packed form
 
-## propres
+{
+  "dpa": {
+    "mid": "|MID|",
+    "propReq": {
+      "props": {
+         "timeout": "|TIMEOUT|",
+         "echoprops": "|ECHOPROPS|",
+         "retRawReq": "|RETRAWREQ|",
+         "retRawResp": "|RETRAWREQ|",
+         "retRawConfirm": "|RETRAWCONFIRM|",
+         "retTimestampReqIn": "|RETTIMESTAMPREQIN|",
+         "retTimestampReqOut": |RETTIMESTAMPREQOUT|,
+         "retTimestampRespIn": |RETTIMESTAMPRESPIN|,
+         "retTimestampRespOut": |RETTIMESTAMPRESPOUT|,
+         "retTimestampConf": |RETTIMESTAMPCONFIRM|,
+         "timeFormat": "|TIMEFORMAT|",
+         "rawFormat": "|RAWFORMAT|"
+      }  
+    }
+  }
+}
+
+
+## propResp
+
 It is JsonResponse used to send from daemon to return effective set of default properties of returned DPA responses.
 
+Decriptive form
+
 ```json
 {
   "ctype": "dpa",
   "dpa": {
-     "type": "propres"
-     "props": {
-       "retRawReq": false,
-       "retRawResp": false,
-       "retRawConfirm": false,
-       "retTimestampReqIn": false,
-       "retTimestampReqOut": false,
-       "retTimestampResIn": false,
-       "retTimestampResOut": false,
-       "retTimestampConf": false,
-       "timeFormat": "yy.mm.dd hh:mm:ss",
-       "rawFormat": "xx.",
-     } 
+    "mid": "|MID|",
+    "type": "propResp"
+    "props": {
+       "retRawReq": "|RETRAWREQ|",
+       "retRawResp": "|RETRAWREQ|",
+       "retRawConfirm": "|RETRAWCONFIRM|",
+       "retTimestampReqIn": "|RETTIMESTAMPREQIN|",
+       "retTimestampReqOut": |RETTIMESTAMPREQOUT|,
+       "retTimestampRespIn": |RETTIMESTAMPRESPIN|,
+       "retTimestampRespOut": |RETTIMESTAMPRESPOUT|,
+       "retTimestampConf": |RETTIMESTAMPCONFIRM|,
+       "timeFormat": "|TIMEFORMAT|",
+       "rawFormat": "|RAWFORMAT|"
+    } 
+  }
+}
+```
+
+Packed form
+
+```json
+{
+  "dpa": {
+    "mid": "|MID|",
+    "propResp": {
+      "props": {
+       "retRawReq": "|RETRAWREQ|",
+       "retRawResp": "|RETRAWREQ|",
+       "retRawConfirm": "|RETRAWCONFIRM|",
+       "retTimestampReqIn": "|RETTIMESTAMPREQIN|",
+       "retTimestampReqOut": |RETTIMESTAMPREQOUT|,
+       "retTimestampRespIn": |RETTIMESTAMPRESPIN|,
+       "retTimestampRespOut": |RETTIMESTAMPRESPOUT|,
+       "retTimestampConf": |RETTIMESTAMPCONFIRM|,
+       "timeFormat": "|TIMEFORMAT|",
+       "rawFormat": "|RAWFORMAT|"
+      }
+    }  
   }
 }
 ```
 
 ## Error handling
+
 Incoming JsonRequests are handled by Serializers (parsers) in the hiearchical way.
-- Category (dpa)
-	- type (dpareq)
-		- ptype (thermometer)
 
-A parse error is responded on the layer above and returned to the sender with the item **parseError**. For example:
+- category type (dpa)
+	- message type (dpareq)
+		- periphery/device type (thermometer)
 
-An error in the Category level:
-```json
+A parse error is responded on the layer above and returned to the sender with the item **parseError**.
+
+### Category level
+
 {
-  "ctype": "dpb",
-  "parseError": "Unknown category type: dpb"
-}
-```
-An error in the message type level:
-
-```json
-{
-  "ctype": "dpa",
-  "dpa": {
-    "type": "dpbreq"
-  	"parseError": "Unknown message type: dpbreq"
+  "dpb": {
+    "parseError": "|PARSEERROR|"
   }
 }
-```
-An error in the periphery level:
 
-```json
+### Message type level
+
 {
-  "ctype": "dpa",
   "dpa": {
-    "type": "dpareq"
-    "dpareq": {
-      "ptype": "Fhermometer"
-      "parseError": "Unknown periphery type: Fhermometer"
+  "dpbReq": {
+      "parseError": "|PARSEERROR|"
     }
   }
 }
-```
 
-## TODO alternative
-It seems there is a lot of redundancies in the proposed JsonStructure, mostly these **type** items. It is for FFS to verify if it is possible and applicable by JSON parser and from performance POV (a lot of textual comparisons?) to use a simpler form:
+### Periphery level
 
-```json
 {
   "dpa": {
-    "dpareq": {
-      "status": "OK"
-      "Thermometer": {
-        "Addr": 0,
-        "Comd": "READ",
-        "Temperature": 23.0        
+    "dpaReq": {
+      "Fhermometer": {
+        "parseError": "|PARSEERROR|"
       }
-      "props": {
-        "timeout": 200
-        "rawReq": 00 00 0a 00 ff ff,
-        "rawResp": 00 00 0a 80 00 00 00 00 17 70 01
-      } 
-    } 
+    }
   }
 }
-```
+
+See JsonStructureDpaExamples.md for actual examples.
+
