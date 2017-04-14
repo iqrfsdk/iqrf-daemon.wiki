@@ -171,25 +171,24 @@ Note the encoders verbosity can be configurable and the information can be sent 
 
 The response code is passed by `"rcode": <WORD>` as a number or by `"status": <STRING>` in the textual representation. The textual form comes from DPA.h declarations with some additions:
 
-NUMBER | STRING | Comment
---- | --- 
--2 | ERROR_PROMISE_TIMEOUT | not used in rtype
--1 | ERROR_TIMEOUT | not used in rtype
-0 | STATUS_NO_ERROR | -
-1 | ERROR_FAIL | -
-2 | ERROR_PCMD | -
-3 | ERROR_PNUM | -
-4 | ERROR_ADDR | -
-5 | ERROR_DATA_LEN | -
-6 | ERROR_DATA | -
-7 | ERROR_HWPID | -
-8 | ERROR_NADR | -
-9 | ERROR_IFACE_CUSTOM_HANDLER | -
-10 | ERROR_MISSING_CUSTOM_DPA_HANDLER | -
-0x20 | ERROR_USER_FROM | -
-... | USER_SPECIFIC ... | depends on user implementation
-0x3F| ERROR_USER_TO | not used as response code
-... | ... | -
+| NUMBER | STRING | Comment |
+| --- | --- | --- |
+| -2 | ERROR_PROMISE_TIMEOUT | not used in rtype |
+| -1 | ERROR_TIMEOUT | not used in rtype |
+| 0 | STATUS_NO_ERROR | |
+| 1 | ERROR_FAIL | |
+| 2 | ERROR_PCMD | |
+| 3 | ERROR_PNUM | |
+| 4 | ERROR_ADDR | |
+| 5 | ERROR_DATA_LEN | |
+| 6 | ERROR_DATA | |
+| 7 | ERROR_HWPID | |
+| 8 | ERROR_NADR | |
+| 9 | ERROR_IFACE_CUSTOM_HANDLER | |
+| 0xA | ERROR_MISSING_CUSTOM_DPA_HANDLER | |
+| 0xB ... 0x1F| ... | not used as response code |
+| 0x20 ... 0x3F | ERROR_USER_... | depends on user implementation |
+| [0x40 ... 0xFF] | ... | not used as response code |
 
 ## Predefined generic types
 These types can hold any DPA messages:
@@ -367,7 +366,7 @@ JsonDpaResponse:
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-io,
+  "type": "std-per-io",
   "node": "<INT>",
   "[hwpid]": "<WORD>",
   "cmd": "READ",
@@ -395,7 +394,7 @@ JsonDpaResponse:
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-os,
+  "type": "std-per-os",
   "node": "<INT>",
   "[hwpid]": "<WORD>",
   "cmd": "READ",
