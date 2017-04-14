@@ -15,10 +15,10 @@ categories together with appropriate serialize component.
 
 ```json
 {
-  "ctype": "|CTYPE|"
+  "ctype": "dpa",
   "...": "..."
 }
 ```
 See detailed description of the categories at:
-[Dpa category description](JsonStructureDpa)
+[Dpa category description](JsonStructureDpa-v1.md)
 TODO

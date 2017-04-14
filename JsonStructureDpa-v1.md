@@ -266,29 +266,28 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "std-per-thermometer",
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ"
 }
 
 ```
-The parameter `cmd` can have the only `READ` value.
 
 JsonDpaResponse:
 ```json
 {
   "ctype": "dpa",
   "type": "std-per-thermometer",
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ",
-  "temperature": <FLOAT>,
-  "status": <STRING>
+  "temperature": "<FLOAT>",
+  "status": "<STRING>"
 }
 
 ```
 - `"cmd": "<STRING>"`
- can have the only `READ` value..
+ can have the only `"READ"` value
 - `"temperature": "<FLOAT>"`
  is the measured temperature value in Celsius degrees.
 
@@ -301,8 +300,8 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "std-per-ledg",
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ"
 }
 
@@ -313,10 +312,10 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-ledg",
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ",
-  "status": <STRING>
+  "status": "<STRING>"
 }
 
 ```
@@ -329,8 +328,8 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "std-per-frc",
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ"
 }
 
@@ -341,10 +340,10 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-frc",
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ",
-  "status": <STRING>
+  "status": "<STRING>"
 }
 
 ```
@@ -357,8 +356,8 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "std-per-io",
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ"
 }
 
@@ -369,10 +368,10 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-io,
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ",
-  "status": <STRING>
+  "status": "<STRING>"
 }
 
 ```
@@ -385,8 +384,8 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "std-per-os",
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ"
 }
 
@@ -397,10 +396,10 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-os,
-  "node": <INT>,
-  "[hwpid]": <WORD>,
+  "node": "<INT>",
+  "[hwpid]": "<WORD>",
   "cmd": "READ",
-  "status": <STRING>
+  "status": "<STRING>"
 }
 
 ```
