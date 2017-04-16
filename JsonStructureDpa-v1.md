@@ -231,7 +231,6 @@ JsonDpaRequest:
   "node": "<INT>",
   "pnum": "<BYTE>",
   "pcmd": "<BYTE>",
-  "[hwpid]": "<WORD>",
   "[data]": "<BINARY>"
 }
 
@@ -245,7 +244,6 @@ JsonDpaResponse:
   "node": "<INT>",
   "pnum": "<BYTE>",
   "pcmd": "<BYTE>",
-  "[hwpid]": "<BYTE>",
   "rcode": "<WORD>",
   "dpa": "<BYTE>",
   "[data]": "<BINARY>"
@@ -266,7 +264,6 @@ JsonDpaRequest:
   "ctype": "dpa",
   "type": "std-per-thermometer",
   "node": "<INT>",
-  "[hwpid]": "<WORD>",
   "cmd": "READ"
 }
 
@@ -278,29 +275,29 @@ JsonDpaResponse:
   "ctype": "dpa",
   "type": "std-per-thermometer",
   "node": "<INT>",
-  "[hwpid]": "<WORD>",
   "cmd": "READ",
   "temperature": "<FLOAT>",
   "status": "<STRING>"
 }
 
 ```
-- `"cmd": "<STRING>"`
- can have the only `"READ"` value
-- `"temperature": "<FLOAT>"`
- is the measured temperature value in Celsius degrees.
+**cmd**
+Is command string:
+- READ
+
+**temperature**
+Is the measured temperature value in Celsius degrees.
 
 ### std-per-ledg & std-per-ledr
 
-TODO
+It controls LEDG, LEDR
 
 JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-ledg",
+  "type": "<STRING>",
   "node": "<INT>",
-  "[hwpid]": "<WORD>",
   "cmd": "READ"
 }
 
@@ -312,24 +309,36 @@ JsonDpaResponse:
   "ctype": "dpa",
   "type": "std-per-ledg",
   "node": "<INT>",
-  "[hwpid]": "<WORD>",
   "cmd": "READ",
   "status": "<STRING>"
 }
 
 ```
+
+**type**
+- std-per-ledg
+- std-per-ledr
+
+**cmd**
+Is command string:
+- OFF
+- ON
+- GET
+- PULSE
+
 
 ### std-per-frc
-TODO
+Is for FRC commands. Not all features of FRC is implemented to JsonMessages
 
 JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
   "type": "std-per-frc",
-  "node": "<INT>",
-  "[hwpid]": "<WORD>",
-  "cmd": "READ"
+  "cmd": "<STRING>",
+  "[frc-cmd]": "<STRING>",
+  "[frc-type]": "<STRING>",
+  "[frc-user]": "<INT>"
 }
 
 ```
@@ -339,16 +348,52 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-frc",
-  "node": "<INT>",
-  "[hwpid]": "<WORD>",
-  "cmd": "READ",
+  "cmd": "<STRING>",
+  "[frc-cmd]": "<STRING>",
+  "[frc-type]": "<STRING>",
+  "[frc-user]": "<INT>",
+  "values": "<BINARY>",
   "status": "<STRING>"
 }
 
 ```
+The message has to have predefined **frc-cmd** or the pair **frc-type** and **frc-user** fro user -defined FRC commands. If defined **frc-cmd** the pair **frc-type** and **frc-user** in case are ignored and may be omitted
+
+**cmd**
+Is command string:
+- SEND
+- EXTRARESULT
+- SEND_SELECTIVE
+- SET_PARAMS
+
+
+**frc-cmd**
+Is predefined FRC command:
+- Prebonding
+- UART_SPI_data
+- AcknowledgedBroadcastBits
+- Temperature
+- AcknowledgedBroadcastBytes
+- MemoryRead
+- MemoryReadPlus1
+- FrcResponseTime
+
+**frc-type**
+Is FRC type:
+
+- GET_BIT2
+- GET_BYTE
+- GET_BYTE2
+
+**frc-user**
+Number defining user FRC. Starts from zero and it is added to user spans as defined in FRC doc [TODO]
+
+**values**
+Returned data
+
 
 ### std-per-io
-TODO
+Is for IO messages. Just single I/O pin can be controlled for now. Not all features of IO is implemented to JsonMessages.
 
 JsonDpaRequest:
 ```json
@@ -356,8 +401,10 @@ JsonDpaRequest:
   "ctype": "dpa",
   "type": "std-per-io",
   "node": "<INT>",
-  "[hwpid]": "<WORD>",
-  "cmd": "READ"
+  "cmd": "<STRING>",
+  "port": "<STRING>",
+  "bit": "<INT>",
+  "[inp]": "<BOOL>",
 }
 
 ```
@@ -368,15 +415,42 @@ JsonDpaResponse:
   "ctype": "dpa",
   "type": "std-per-io",
   "node": "<INT>",
-  "[hwpid]": "<WORD>",
-  "cmd": "READ",
+  "cmd": "<STRING>",
+  "port": "<STRING>",
+  "bit": "<INT>",
+  "[inp]": "<BOOL>",
+  "[val]": "<BOOL>",
   "status": "<STRING>"
 }
 
 ```
+
+**cmd**
+Is command string:
+- DIRECTION
+- SET
+- GET
+
+**port**
+It defines port:
+- PORTA
+- PORTB
+- PORTC
+- PORTE
+- WPUB
+- WPUE
+
+**bit**
+It defines bit 0-7
+
+**inp**
+If true it is input else output. It is used with command DIRECTION 
+
+**val**
+Holds pin state. It is used with command SET and GET
 
 ### std-per-os
-TODO
+Is for OS messages. Just a prototype now without functionality
 
 JsonDpaRequest:
 ```json
@@ -384,8 +458,7 @@ JsonDpaRequest:
   "ctype": "dpa",
   "type": "std-per-os",
   "node": "<INT>",
-  "[hwpid]": "<WORD>",
-  "cmd": "READ"
+  "cmd": "<STRING>",
 }
 
 ```
@@ -396,12 +469,27 @@ JsonDpaResponse:
   "ctype": "dpa",
   "type": "std-per-os",
   "node": "<INT>",
-  "[hwpid]": "<WORD>",
-  "cmd": "READ",
+  "cmd": "<STRING>",
   "status": "<STRING>"
 }
 
 ```
+
+**cmd**
+Is command string:
+- READ
+- RESET
+- READ_CFG
+- RFPGM
+- SLEEP
+- BATCH
+- SET_USEC
+- SET_MID
+- RESTART
+- WRITE_CFG_BYTE
+- LOAD_CODE
+- WRITE_CFG
+
 
 ## Predefined standard device types
 TODO
