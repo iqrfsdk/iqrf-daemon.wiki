@@ -1,76 +1,21 @@
 # JSON STRUCTURE for DPA
-*under construction*
+
+*This document is draft under construction*
 
 This message category is used for the main purpose of the daemon: Performing DPA requests and getting back DPA responses. 
 
-So there are two basic types of messages:
+The messages of this category are generally called **JsonDpaMessage** an can be referred as:
 
-- **JsonDpaRequest** sent from a sender to the daemon.
-- **JsonDpaResponse** sent from the daemon to the sender as the direct reply to the JsonDpaRequest or as an asynchronous JsonDpaResponse.
+- **JsonDpaRequest** if sent from a sender to the daemon.
+- **JsonDpaResponse** if sent from the daemon to the sender as the direct reply to the JsonDpaRequest or as an asynchronous JsonDpaResponse.
 
-## Data types
-
-Used data types follows generic [JSON](http://json.org/) syntax. The only specialty is coding of numbers in hexadecimal representation. JSON doesn't support hexadecimal so the data has to be presented as strings with variable length depending on passed type. The strings can contain the only characters **[0-9,a-f,A-F]** (case insensitive) and separators as declared bellow.
-
-These names of data types are defined:
-
-- **INT** integer value
-- **BOOL** boolean value
-- **FLOAT** float value 
-- **STRING** generic string value
-- **BYTE** Byte value coded as 2 hexadecimal characters, e.g `1f`
-- **WORD** Word (16 bits) value coded as 4 hexadecimal characters, e.g `a41f`
-- **BINARY** binary data coded as a variable number of 2 character pairs separated by space or dot, e.g. `00.00.06.03.ff.ff` is equivalent to `00 00 06 03 ff ff`
-- **TIMESTAMP** TODO format.
-
-## Message declarations
-The messages consists prom parameters declared as:
-`"parameter": "<data-type>"` where `data-type` is specified by previous chapter.
-
-Message declaration:
-
-```json
-{
-  "ctype": "<STRING>",
-  "type": "<STRING>",
-  "node": "<INT>",
-  "pnum": "<BYTE>",
-  "[hwpid]": "<WORD>",
-  "value": "<FLOAT>",
-  "flag": "<BOOL>",
-  "data": "<BINARY>",
-}
-
-```
-
-The parameters can be mandatory or optional. If the parameter is optional in the message declaration it is wrapped by `[] ` brackets - `[hwpid]` declared above. 
-
-If a parameter is optional and it is present in the JsonDpaRequest then it must be repeated in the matching JsonDpaResponse.
-
-Valid message instance  of the declaration above:
-```json
-{
-  "ctype": "dpa",
-  "type": "something",
-  "node": 1,
-  "pnum": "0a",
-  "hwpid": "ffff",
-  "value": 25.1,
-  "flag": true,
-  "data": "00.00.06.03.ff.ff",
-}
-
-```
-`ctype` must be: `"dpa"` here.
-`hwpid` is there, but can be ommitted as it is just optional.
-
-Note there is a little trick to satisfy embedded JSON format syntax check of MarkDown used in this document. Compare declaration: `"node": "<INT>"` and the instance: `"node": 1`. Value 1 is JSON number, so it is not quoted by `""`, however `"<INT>"` is. So don't be perplexed by it.
+If there is an optional parameter and it is present in the JsonDpaRequest then it must be repeated in the matching JsonDpaResponse.
 
 ## Common parameters
 The parameters described in this chapter are common and used in more message types. The parameters special for a particular message type are described in following chapters.
 
 - `"ctype": "<STRING>"`
- defines the category. It has to be `dpa` 
+ defines the category. It has to be `dpa` here
 
 - `"type": "<STRING>"` 
  is a type of the DPA message and it is the key identification of an expected structure of the rest of the message. If received as  a JsonDpaRequest the daemon passes the message to a parser component configured for the receiving channel to get the DPA request to be sent to IQRF network. If sent from the daemon as a JsonDpaResponse it plays the same role for the addressee of the message.
@@ -167,7 +112,7 @@ Is responded:
 Note the encoders verbosity can be configurable and the information can be sent by default for all JsonDpaResponse.
 
 
-## Response codes
+## Response & status codes
 
 The response code is passed by `"rcode": <WORD>` as a number or by `"status": <STRING>` in the textual representation. The textual form comes from DPA.h declarations with some additions:
 
@@ -214,6 +159,7 @@ JsonDpaResponse:
   "ctype": "dpa",
   "type": "raw",
   "response": "<BINARY>"
+  "status": "<STRING>"
 }
 
 ```
@@ -247,6 +193,7 @@ JsonDpaResponse:
   "rcode": "<WORD>",
   "dpa": "<BYTE>",
   "[data]": "<BINARY>"
+  "status": "<STRING>"
 }
 
 ```

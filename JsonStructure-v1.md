@@ -1,24 +1,89 @@
 # JSON STRUCTURE
-*under construction*
+
+*This document is draft under construction*
 
 It is description of JSON messages used for communication with IQRF daemon. 
 
-The messages are divided to these categories:
+## Data types
 
-- dpa
-- sched
-- config
-- stat
+Used data types follows generic [JSON](http://json.org/) syntax. The only specialty is coding of numbers in hexadecimal representation. JSON doesn't support hexadecimal so the data has to be presented as strings with variable length depending on passed type. The strings can contain the only characters **[0-9,a-f,A-F]** (case insensitive) and separators as declared bellow.
 
-The daemon supports flexible configuration and thus it is possible to register other user specific 
-categories together with appropriate serialize component.
+These names of the data types are used:
+
+- **INT** integer value
+- **BOOL** boolean value
+- **FLOAT** float value 
+- **STRING** generic string value
+- **BYTE** Byte value coded as 2 hexadecimal characters, e.g `1f`
+- **WORD** Word (16 bits) value coded as 4 hexadecimal characters, e.g `a41f`
+- **BINARY** binary data coded as a variable number of 2 character pairs separated by space or dot, e.g. `00.00.06.03.ff.ff` is equivalent to `00 00 06 03 ff ff`
+- **TIMESTAMP** TODO format.
+
+Complex data types:
+
+- **[TYPE]** means the JSON array of "TYPE"
+- **{}** generic JSON object
+
+## Message declarations
+The messages consists prom parameters declared as:
+`"parameter": "<data-type>"` where `data-type` is specified by previous chapter.
+
+Example of a message declaration:
 
 ```json
 {
-  "ctype": "dpa",
-  "...": "..."
+  "ctype": "<STRING>",
+  "type": "<STRING>",
+  "node": "<INT>",
+  "pnum": "<BYTE>",
+  "[hwpid]": "<WORD>",
+  "value": "<FLOAT>",
+  "flag": "<BOOL>",
+  "data": "<BINARY>",
 }
+
 ```
-See detailed description of the categories at:
-[Dpa category description](JsonStructureDpa-v1.md)
+
+The parameters can be mandatory or optional. If the parameter is optional in the message declaration it is wrapped by `[] ` brackets - `[hwpid]` declared above. 
+
+Valid message instance  of the declaration above:
+```json
+{
+  "ctype": "dpa",
+  "type": "something",
+  "node": 1,
+  "pnum": "0a",
+  "hwpid": "ffff",
+  "value": 25.1,
+  "flag": true,
+  "data": "00.00.06.03.ff.ff",
+}
+
+```
+
+`hwpid` is there, but can be ommitted as it is just optional.
+
+Note there is a little trick to satisfy embedded JSON format syntax check of MarkDown used in this document. Compare declaration: `"node": "<INT>"` and the instance: `"node": 1`. Value 1 is JSON number, so it is not quoted by `""` but we use `"<INT>"` in the declaration.
+
+## Categories
+The messages are divided into categories. Every category has assigned dedicated message parser. The daemon supports flexible configuration so it is possible to register other user specific categories together with appropriate parser component.
+
+The only common mandatory parameter is
+
+- `"ctype": "<STRING>"`
+It defines the category itself and the daemon uses it to select matching parser component. 
+
+### dpa
+See detailed description of the category at:
+[JsonStructureDpa-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureDpa-v1)
+
+### sched
+See detailed description of the category at:
+[JsonStructureSched-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureSched-v1)
+
+### config
 TODO
+
+### stat
+TODO
+
