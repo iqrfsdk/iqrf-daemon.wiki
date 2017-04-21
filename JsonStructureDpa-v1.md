@@ -158,7 +158,7 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "raw",
-  "response": "<BINARY>"
+  "response": "<BINARY>",
   "status": "<STRING>"
 }
 
@@ -192,7 +192,7 @@ JsonDpaResponse:
   "pcmd": "<BYTE>",
   "rcode": "<WORD>",
   "dpaval": "<BYTE>",
-  "[data]": "<BINARY>"
+  "[data]": "<BINARY>",
   "status": "<STRING>"
 }
 
