@@ -26,7 +26,6 @@ chapter.
 
 ```bash
 $ cat config.json
-
 {
   /* Configuration version */
   "Configuration": "v0.0",
@@ -92,11 +91,230 @@ $ cat config.json
 
 ```bash
 cat TracerFile.json
-
 {
-  /* Configure logger file path and name */
+  /* Configure logger file path and name if "" stdout is used */
   "TraceFileName": "/var/log/iqrf-daemon.log",
-  /* Configure file size */
+  /* Configure file size if <=0 default size 10MB is used */
   "TraceFileSize": 0
+}
+```
+
+## Communication Interface to IQRF network : IqrfInterface.json
+
+```bash
+cat IqrfInterface.json
+{
+  /* Configure SPI(/dev/spidevX.Y) or CDC interface (/dev/ttyACMZ); select X,Y or Z according to your system */
+  "IqrfInterface": "/dev/spidev2.0"
+}
+```
+
+## Basic service definition : BaseService.json
+
+```bash
+$ cat BaseService.json
+{
+  /* Implemented interface by a service */
+  "Implements": "IService",
+  /* Number of service instances */
+  "Instances": [
+    {
+      /* Service name of a particular instance */
+      "Name": "BaseServiceForMQ",
+      /* Messaging of a particular instance */
+      "Messaging": "MqMessaging",
+      /* Used serializers for a particular instance */
+      "Serializers": [
+        "SimpleSerializer",
+        "JsonSerializer"
+      ],
+      "Properties": {
+      }
+    },
+    {
+      "Name": "BaseServiceForMQTT1",
+      "Messaging": "MqttMessaging1",
+      "Serializers": [
+        "JsonSerializer"
+      ],
+      "Properties": {
+      }
+    },
+    {
+      "Name": "BaseServiceForMQTT2",
+      "Messaging": "MqttMessaging2",
+      "Serializers": [
+        "JsonSerializer"
+      ],
+      "Properties": {
+      }
+    }
+  ]
+}
+```
+
+## UDP channel : UdpMessaging.json
+
+```bash
+$ cat UdpMessaging.json
+{
+  /* Implemented interface by a channel */
+  "Implements": "IMessaging",
+  /* Number of a particular channel instances */
+  "Instances": [
+    {
+      /* Channel instance name */
+      "Name": "UdpMessaging",
+      /* Channel instance enablement */
+      "Enabled": true,
+      /* Channel instance properties */
+      "Properties": {
+        "RemotePort": 55000,
+        "LocalPort": 55300
+      }
+    }
+  ]
+}
+```
+
+## MQTT channel : MqttMessaging.json
+
+```bash
+$ cat MqttMessaging.json
+{
+  /* Implemented interface by a channel */
+  "Implements": "IMessaging",
+  /* Number of a particular channel instances */
+  "Instances": [
+    {
+      /* Channel instance name */
+      "Name": "MqttMessaging1",
+      /* Channel instance enablement */
+      "Enabled": true,
+      /* Channel instance properties */
+      "Properties": {
+        "BrokerAddr": "tcp://127.0.0.1:1883",
+        "ClientId": "IqrfDpaMessaging1",
+        "Persistence": 1,
+        "Qos": 1,
+        "TopicRequest": "Iqrf/DpaRequest",
+        "TopicResponse": "Iqrf/DpaResponse",
+        "User": "",
+        "Password": "",
+        "EnabledSSL": false,
+        "KeepAliveInterval": 20,
+        "ConnectTimeout": 5,
+        "MinReconnect": 1,
+        "MaxReconnect": 64
+      }
+    },
+    {
+      /* Channel instance name */
+      "Name": "MqttMessaging2",
+      /* Channel instance enablement */
+      "Enabled": false,
+      /* Channel instance properties */
+      "Properties": {
+        "BrokerAddr": "tcp://iot.eclipse.org:1883",
+        "ClientId": "IqrfDpaMessaging2",
+        "Persistence": 1,
+        "Qos": 1,
+        "TopicRequest": "Iqrf/DpaRequest",
+        "TopicResponse": "Iqrf/DpaResponse",
+        "User": "",
+        "Password": "",
+        "EnabledSSL": false,
+        "KeepAliveInterval": 20,
+        "ConnectTimeout": 5,
+        "MinReconnect": 1,
+        "MaxReconnect": 64,
+        "TrustStore": "server-ca.crt",
+        "KeyStore": "client.pem",
+        "PrivateKey": "client-privatekey.pem",
+        "PrivateKeyPassword": "",
+        "EnabledCipherSuites": "",
+        "EnableServerCertAuth": true
+      }
+    }
+  ]
+}
+```
+
+## MQ channel : MqMessaging.json
+
+```bash
+$ cat MqMessaging.json
+{
+  /* Implemented interface by a channel */
+  "Implements": "IMessaging",
+  /* Number of a particular channel instances */
+  "Instances": [
+    {
+      /* Channel instance name */
+      "Name": "MqMessaging",
+      /* Channel instance enablement */
+      "Enabled": true,
+      /* Channel instance properties */
+      "Properties": {
+        "LocalMqName": "iqrf-daemon-110",
+        "RemoteMqName": "iqrf-daemon-100"
+      }
+    }
+  ]
+}
+```
+
+## JSON parser : JsonSerializer.json 
+
+```bash
+$ cat JsonSerializer.json
+{
+  /* Implemented interface by a parser */
+  "Implements": "ISerializer",
+  /* Number of a particular parser instances */
+  "Instances": [
+    {
+      /* Parser instance name */
+      "Name": "JsonSerializer",
+      "Properties": {
+        "TODO": "todo"
+      }
+    }
+  ]
+} 
+```
+
+## Simple parser : SimpleSerializer.json 
+
+```bash
+$ cat SimpleSerializer.json
+{
+  /* Implemented interface by a parser */
+  "Implements": "ISerializer",
+  /* Number of a particular parser instances */
+  "Instances": [
+    {
+      /* Parser instance name */
+      "Name": "SimpleSerializer",
+      "Properties": {
+        "TODO": "todo"
+      }
+    }
+  ]
+} 
+```
+
+## Scheduler : Scheduler.json
+
+```bash
+$ cat Scheduler.json
+{
+  /* Definition of regular tasks to be executed */
+  "Tasks": [
+    /* in CRON format   Service name to register for DPA response to be sent   DPA request in supported JSON or Simple format */
+    
+    "*/5 * * * * * * BaseServiceForMQ {\"Type\":\"Thermometer\",\"Addr\":0,\"Comd\":\"READ\"}",
+    "0,10,20,25,40,53 * * * * * * BaseServiceForMQTT1 {\"Type\":\"Thermometer\",\"Addr\":0,\"Comd\":\"READ\"}"
+  ]
 }
 ```
