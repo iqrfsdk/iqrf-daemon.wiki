@@ -23,8 +23,8 @@ The parameters described in this chapter are common and used in more message typ
 - `"msgid": "<STRING>"`
  is the message identification unique for a sender. If used in JsonDpaRequest, it is repated in the counterpart JsonDpaResponse. Then it can be used by the sender to match outgoing and incoming messages.
 
-- `"node": "<INT>"`
- is the node number as defined in "foursome"
+- `"nadr": "<INT>"`
+ is the node address as defined in "foursome"
 
 - `"pnum": "<BYTE>"`
  is periphery number as defined in "foursome"
@@ -76,7 +76,7 @@ The messages shall be as brief as possible. However sometimes it is required to 
 {
   "ctype": "dpa",
   "type": "something",
-  "node": 1,
+  "nadr": 1,
   "pnum": "06",
   "pcmd": "03",
   "timeout": 200,
@@ -96,7 +96,7 @@ Is responded:
 {
   "ctype": "dpa",
   "type": "std-prf-ledr",
-  "node": 1,
+  "nadr": 1,
   "cmd": "PULSE",
   "timeout": 200,
   "request": "00.00.06.03.ff.ff",
@@ -164,7 +164,7 @@ JsonDpaResponse:
 
 ```
 
-### raw-hd
+### raw-hdp
 
 This is more detailed generic type to hold DPA message. It has per-parsed DPA message header:
 
@@ -173,8 +173,8 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "raw-hd",
-  "node": "<INT>",
+  "type": "raw-hdp",
+  "nadr": "<INT>",
   "pnum": "<BYTE>",
   "pcmd": "<BYTE>",
   "[data]": "<BINARY>"
@@ -187,11 +187,11 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "raw-hd",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "pnum": "<BYTE>",
   "pcmd": "<BYTE>",
   "rcode": "<WORD>",
-  "dpa": "<BYTE>",
+  "dpaval": "<BYTE>",
   "[data]": "<BINARY>"
   "status": "<STRING>"
 }
@@ -210,7 +210,7 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "std-per-thermometer",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "cmd": "READ"
 }
 
@@ -221,7 +221,7 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-thermometer",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "cmd": "READ",
   "temperature": "<FLOAT>",
   "status": "<STRING>"
@@ -244,7 +244,7 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "<STRING>",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "cmd": "READ"
 }
 
@@ -255,7 +255,7 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-ledg",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "cmd": "READ",
   "status": "<STRING>"
 }
@@ -347,7 +347,7 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "std-per-io",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "cmd": "<STRING>",
   "port": "<STRING>",
   "bit": "<INT>",
@@ -361,7 +361,7 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-io",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "cmd": "<STRING>",
   "port": "<STRING>",
   "bit": "<INT>",
@@ -404,7 +404,7 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "std-per-os",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "cmd": "<STRING>",
 }
 
@@ -415,7 +415,7 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "std-per-os",
-  "node": "<INT>",
+  "nadr": "<INT>",
   "cmd": "<STRING>",
   "status": "<STRING>"
 }
