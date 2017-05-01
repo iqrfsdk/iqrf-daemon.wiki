@@ -214,7 +214,7 @@ JsonDpaRequest:
   "pnum": "<BYTE>",
   "pcmd": "<BYTE>",
   "hwpid": "<WORD>",
-  "[req-data]": "<BINARY>"
+  "[req-data]": "<BINARY>",
   "request": "",
   "request-ts": "",
   "confirmation": "",
@@ -580,7 +580,7 @@ JsonDpaResponse:
   "timeout": "1000",
   "nadr": "<INT>",
   "cmd": "<STRING>",
-  "hwpid": "<WORD>"
+  "hwpid": "<WORD>",
   "rcode": "<BYTE>",
   "dpaval": "<BYTE>",
   ...
