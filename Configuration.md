@@ -173,7 +173,9 @@ $ cat UdpMessaging.json
       "Enabled": true,
       /* Channel instance properties */
       "Properties": {
+        /* Daemon UDP port to write to - keep it default for IQRF IDE */
         "RemotePort": 55000,
+        /* Daemon UDP port to listen to - keep it default for IQRF IDE */
         "LocalPort": 55300
       }
     }
@@ -260,9 +262,9 @@ $ cat MqMessaging.json
       "Enabled": true,
       /* Channel instance properties */
       "Properties": {
-        /* Pipe end to listen to */
+        /* Daemon pipe end to listen to - keep it default for iqrfapp */
         "LocalMqName": "iqrf-daemon-110",
-        /* Pipe end to write to */
+        /* Daemon pipe end to write to - keep it default for iqrfapp */
         "RemoteMqName": "iqrf-daemon-100"
       }
     }
@@ -321,12 +323,25 @@ $ cat Scheduler.json
   /* Definition of regular tasks to be executed - option 2 */
   "TasksJson": [
     {
-      /* CRON format */
+      /*        CRON format
+
+                * * * * * * *
+                | | | | | | | 
+                | | | | | | +-- Year              (range: 1900-3000)
+                | | | | | +---- Day of the Week   (range: 1-7, 1 standing for Monday)
+                | | | | +------ Month of the Year (range: 1-12)
+                | | | +-------- Day of the Month  (range: 1-31)
+                | | +---------- Hour              (range: 0-23)
+                | +------------ Minute            (range: 0-59)
+                +-------------- Second            (range: 0-59)
+      */
       "time": "*/5 1 * * * * *",
       /* Service name to register for DPA response to be sent - must match one instance name 
          in BaseService.json definition */
       "service": "BaseServiceForMQTT1",
-      /* DPA request in supported JSON format */
+      /* DPA request in supported JSON format 
+         https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureDpa-v1
+      */
       "message": {
         "type": "std-per-ledg",
         "nadr": 1,
@@ -356,6 +371,7 @@ $ cat Scheduler.json
       "message": {
         "type": "raw-hdp",
         "nadr": 1,
+        /* Written in HEX format */
         "pnum": "06",
         "pcmd": "03"
       }
