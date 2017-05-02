@@ -15,8 +15,8 @@ There are following component files:
 - SimpleSerializer.json
 - Scheduler.json
 
-*Comments below are not part of the JSON files, they were added only for documentation purposes 
-on the wiki page*
+*Comments below are not part of the JSON files, they were added only for documentation 
+purposes on the wiki page*
 
 ## Main configuration file : config.json
 
@@ -33,7 +33,8 @@ $ cat config.json
   /* Folder where the configuration files are located */
   "ConfigurationDir": "/etc/iqrf-daemon",
   
-  /* Period for the heart beat of daemon, if missed daemon exits and is run again by systemd service */
+  /* Period for the heart beat of daemon, if missed daemon exits and is run 
+     again by systemd service */
   "WatchDogTimeoutMilis": 10000,
 
   /* Main configuration components that can be either enabled or disabled */
@@ -95,7 +96,9 @@ cat TracerFile.json
   /* Configure logger file path and name if "" stdout is used */
   "TraceFileName": "/var/log/iqrf-daemon.log",
   /* Configure file size if <=0 default size 10MB is used */
-  "TraceFileSize": 0
+  "TraceFileSize": 0,
+  /* logging level - dbg/inf/err */
+  "VerbosityLevel": "dbg"
 }
 ```
 
@@ -104,7 +107,8 @@ cat TracerFile.json
 ```bash
 cat IqrfInterface.json
 {
-  /* Configure SPI(/dev/spidevX.Y) or CDC interface (/dev/ttyACMZ); select X,Y or Z according to your system */
+  /* Configure SPI(/dev/spidevX.Y) or CDC interface (/dev/ttyACMZ); 
+     select X,Y or Z according to your system */
   "IqrfInterface": "/dev/spidev2.0"
 }
 ```
@@ -256,7 +260,9 @@ $ cat MqMessaging.json
       "Enabled": true,
       /* Channel instance properties */
       "Properties": {
+        /* Pipe end to listen to */
         "LocalMqName": "iqrf-daemon-110",
+        /* Pipe end to write to */
         "RemoteMqName": "iqrf-daemon-100"
       }
     }
@@ -309,12 +315,51 @@ $ cat SimpleSerializer.json
 ```bash
 $ cat Scheduler.json
 {
-  /* Definition of regular tasks to be executed */
-  "Tasks": [
-    /* in CRON format   Service name to register for DPA response to be sent   DPA request in supported JSON or Simple format */
-    
-    "*/5 * * * * * * BaseServiceForMQ {\"Type\":\"Thermometer\",\"Addr\":0,\"Comd\":\"READ\"}",
-    "0,10,20,25,40,53 * * * * * * BaseServiceForMQTT1 {\"Type\":\"Thermometer\",\"Addr\":0,\"Comd\":\"READ\"}"
+  /* Definition of regular tasks to be executed - option 1 */
+  "Tasks": [],
+
+  /* Definition of regular tasks to be executed - option 2 */
+  "TasksJson": [
+    {
+      /* CRON format */
+      "time": "*/5 1 * * * * *",
+      /* Service name to register for DPA response to be sent - must match one instance name 
+         in BaseService.json definition */
+      "service": "BaseServiceForMQTT1",
+      /* DPA request in supported JSON format */
+      "message": {
+        "type": "std-per-ledg",
+        "nadr": 1,
+        "cmd": "PULSE",
+        "hwpid": "ffff",
+        "timeout": 200,
+        "msgid": "",
+        "request": ".",
+        "request-ts": "",
+        "response": ".",
+        "response-ts": "",
+        "confirmation": ".",
+        "confirmation-ts": ""
+      }
+    },
+    {
+      "time": "*/5 1 * * * * *",
+      "service": "BaseServiceForMQTT1",
+      "message": {
+        "type": "raw",
+        "request": "01.00.06.03.ff.ff"
+      }
+    },
+    {
+      "time": "*/5 * * * * * *",
+      "service": "BaseServiceForMQTT1",
+      "message": {
+        "type": "raw-hdp",
+        "nadr": 1,
+        "pnum": "06",
+        "pcmd": "03"
+      }
+    }
   ]
 }
 ```
