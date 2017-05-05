@@ -357,7 +357,7 @@ JsonDpaResponse:
   "hwpid": "<WORD>",
   "rcode": "<BYTE>",
   "dpaval": "<BYTE>",
-  "value": "<BYTE>",
+  "[led-state]": "<STRING>",
   "request": "<BINARY>",
   "request-ts": "<TIMESTAMP>",
   "confirmation": "<BINARY>",
@@ -378,6 +378,11 @@ Is command string:
 - ON
 - GET
 - PULSE
+
+**led-state**
+Is string with the led state :
+- off
+- on
 
 ### std-per-frc
 
