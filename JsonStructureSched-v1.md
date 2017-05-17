@@ -1,4 +1,4 @@
-# JSON STRUCTURE for Sheduler
+# JSON STRUCTURE for Scheduler
 
 *This document is draft under construction*
 
