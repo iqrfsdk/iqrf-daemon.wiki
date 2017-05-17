@@ -2,11 +2,14 @@
 
 *This document is draft under construction*
 
-It is description of JSON messages used for communication with IQRF daemon. 
+It is description of JSON messages used for communication with IQRF daemon.
 
 ## Data types
 
-Used data types follows generic [JSON](http://json.org/) syntax. The only specialty is coding of numbers in hexadecimal representation. JSON doesn't support hexadecimal so the data has to be presented as strings with variable length depending on passed type. The strings can contain the only characters **[0-9,a-f,A-F]** (case insensitive) and separators as declared bellow.
+Used data types follows generic [JSON](http://json.org/) syntax. The only specialty is coding 
+of numbers in hexadecimal representation. JSON doesn't support hexadecimal so the data has to 
+be presented as strings with variable length depending on passed type. The strings can contain 
+the only characters **[0-9,a-f,A-F]** (case insensitive) and separators as declared bellow.
 
 These names of the data types are used:
 
@@ -16,8 +19,9 @@ These names of the data types are used:
 - **STRING** generic string value
 - **BYTE** Byte value coded as 2 hexadecimal characters, e.g `1f`
 - **WORD** Word (16 bits) value coded as 4 hexadecimal characters, e.g `a41f`
-- **BINARY** binary data coded as a variable number of 2 character pairs separated by space or dot, e.g. `00.00.06.03.ff.ff` is equivalent to `00 00 06 03 ff ff`
-- **TIMESTAMP** TODO format.
+- **BINARY** binary data coded as a variable number of 2 character pairs separated by dot 
+or space, e.g. `00.00.06.03.ff.ff` is equivalent to `00 00 06 03 ff ff`
+- **TIMESTAMP** YYYY-MM-DD HH:MM:SS.MS
 
 Complex data types:
 
@@ -25,6 +29,7 @@ Complex data types:
 - **{}** generic JSON object
 
 ## Message declarations
+
 The messages consists prom parameters declared as:
 `"parameter": "<data-type>"` where `data-type` is specified by previous chapter.
 
@@ -41,12 +46,13 @@ Example of a message declaration:
   "flag": "<BOOL>",
   "data": "<BINARY>",
 }
-
 ```
 
-The parameters can be mandatory or optional. If the parameter is optional in the message declaration it is wrapped by `[] ` brackets - `[hwpid]` declared above. 
+The parameters can be mandatory or optional. If the parameter is optional in the message 
+declaration it is wrapped by `[] ` brackets - `[hwpid]` declared above. 
 
-Valid message instance  of the declaration above:
+Valid message instance of the declaration above:
+
 ```json
 {
   "ctype": "dpa",
@@ -58,20 +64,24 @@ Valid message instance  of the declaration above:
   "flag": true,
   "data": "00.00.06.03.ff.ff",
 }
-
 ```
 
-`hwpid` is there, but can be ommitted as it is just optional.
+`hwpid` is there, but can be ommitted as it is optional.
 
-Note there is a little trick to satisfy embedded JSON format syntax check of MarkDown used in this document. Compare declaration: `"node": "<INT>"` and the instance: `"node": 1`. Value 1 is JSON number, so it is not quoted by `""` but we use `"<INT>"` in the declaration.
+Note there is a little trick to satisfy embedded JSON format syntax check of MarkDown used 
+in this document. Compare declaration: `"node": "<INT>"` and the instance: `"node": 1`. 
+Value 1 is JSON number, so it is not quoted by `""` but we use `"<INT>"` in the declaration.
 
 ## Categories
-The messages are divided into categories. Every category has assigned dedicated message parser. The daemon supports flexible configuration so it is possible to register other user specific categories together with appropriate parser component.
+
+The messages are divided into categories. Every category has assigned dedicated message parser. 
+The daemon supports flexible configuration so it is possible to register other user specific 
+categories together with appropriate parser component.
 
 The only common mandatory parameter is
 
 - `"ctype": "<STRING>"`
-It defines the category itself and the daemon uses it to select matching parser component. 
+It defines the category itself and the daemon uses it to select matching parser component.
 
 ### dpa
 See detailed description of the category at:
@@ -81,9 +91,8 @@ See detailed description of the category at:
 See detailed description of the category at:
 [JsonStructureSched-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureSched-v1)
 
-### config
+### conf
 TODO
 
 ### stat
 TODO
-

@@ -54,20 +54,20 @@ The parameters special for a particular message type are described in following 
 - `"request": "<BINARY>"`
  are bytes to be sent as a DPA request IQRF network.
 
-- `"request-ts": "<TIMESTAMP>"`
- is request sent to IQRF net time-stamp.
+- `"request_ts": "<TIMESTAMP>"`
+ is request sent to IQRF net timestamp.
 
 - `"response": "<BINARY>"`
  are bytes received as a DPA response from IQRF network.
 
-- `"response-ts": "<TIMESTAMP>"`
- is response received from IQRF net time-stamp.
+- `"response_ts": "<TIMESTAMP>"`
+ is response received from IQRF net timestamp.
 
 - `"confirmation": "<BINARY>"`
  are bytes received as a DPA confirmation from IQRF network.
 
-- `"confirmation-ts": "<TIMESTAMP>"`
- is confirmation received from IQRF net time-stamp.
+- `"confirmation_ts": "<TIMESTAMP>"`
+ is confirmation received from IQRF net timestamp.
 
 - `"data": "<BINARY>"`
  are bytes forming an optional data part of a DPA if applicable.
@@ -80,7 +80,7 @@ The parameters special for a particular message type are described in following 
  is a string with textual form of response code returned by a JsonDpaResponse. Possible 
  values are described in dedicated chapter.
 
-- `"timeout": <INT>`
+- `"timeout": "<INT>"`
  is the timeout value for DPA request. if zero, the timeout is infinite else it represents 
  time in milliseconds. If omitted the default timer value is used.
 
@@ -92,20 +92,20 @@ be optionally added to any JsonDpaRequest and get back (must be repeated) requir
 information by JsonDpaResponse. The parameters values are ignored in JsonDpaRequest 
 (can be empty).
 
+If the parameter is optional in the message declaration it is wrapped by `[]` brackets. 
+
 ```json
 {
-  "ctype": "dpa",
-  "type": "something",
-  "nadr": 1,
-  "pnum": "06",
-  "pcmd": "03",
-  "timeout": 200,
-  "request": "",
-  "request-ts": "",
-  "response": "",
-  "response-ts": "",
-  "confirmation": "",
-  "confirmation-ts": ""
+  "ctype":"dpa",
+  "type":"<STRING>",
+  "msgid":"<STRING>",
+  "[timeout]":"<INT>",
+  "request":"<BINARY>",
+  "[request_ts]":"",
+  "[confirmation]":".",
+  "[confirmation_ts]":"",
+  "[response]":".",
+  "[response_ts]":""
 }
 ```
 
@@ -114,16 +114,16 @@ Is responded:
 ```json
 {
   "ctype": "dpa",
-  "type": "std-prf-ledr",
-  "nadr": 1,
-  "cmd": "PULSE",
-  "timeout": 200,
-  "request": "00.00.06.03.ff.ff",
-  "request-ts": "1234567456.456",
-  "response": "00.00.06.83.00.00.00.2c",
-  "response-ts": "1234567456.511",
-  "confirmation": "00.00.06.03.ff.ff.ff.2e.0a.04.00",
-  "confirmation-ts": "1234567456.500"
+  "type": "<STRING>",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
+  "request": "<BINARY>",
+  "[request_ts]": "<TIMESTAMP>",
+  "[confirmation]": "<BINARY>",
+  "[confirmation_ts]": "<TIMESTAMP>",
+  "[response]": "<BINARY>",
+  "[response_ts]": "<TIMESTAMP>",
+  "status": "STATUS_NO_ERROR"
 }
 ```
 
@@ -169,14 +169,14 @@ JsonDpaRequest:
 {
   "ctype": "dpa",
   "type": "raw",
-  "msgid": "1",
-  "timeout": "1000",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "request": "<BINARY>",
-  "request-ts": "",
-  "confirmation": "",
-  "confirmation-ts": "",
-  "response": "",
-  "response-ts": ""
+  "[request_ts]": "",
+  "[confirmation]": "",
+  "[confirmation_ts]": "",
+  "[response]": "",
+  "[respons_ts]": ""
 }
 ```
 
@@ -186,19 +186,19 @@ JsonDpaResponse:
 {
   "ctype": "dpa",
   "type": "raw",
-  "msgid": "1",
-  "timeout": "1000",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "request": "<BINARY>",
-  "request-ts": "<TIMESTAMP>",
-  "confirmation": "<BINARY>",
-  "confirmation-ts": "<TIMESTAMP>",
-  "response": "<BINARY>",
-  "response-ts": "<TIMESTAMP>",
+  "[request_ts]": "<TIMESTAMP>",
+  "[confirmation]": "<BINARY>",
+  "[confirmation_ts]": "<TIMESTAMP>",
+  "[response]": "<BINARY>",
+  "[response_ts]": "<TIMESTAMP>",
   "status": "<STRING>"
 }
 ```
 
-### raw-hdp
+### raw_hdp
 
 This is more detailed generic type to hold DPA message. It has per-parsed DPA message header:
 
@@ -207,47 +207,45 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "raw-hdp",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "raw_hdp",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "nadr": "<WORD>",
   "pnum": "<BYTE>",
   "pcmd": "<BYTE>",
-  "hwpid": "<WORD>",
-  "[req-data]": "<BINARY>",
-  "request": "",
-  "request-ts": "",
-  "confirmation": "",
-  "confirmation-ts": "",
-  "response": "",
-  "response-ts": ""
+  "[hwpid]": "<WORD>",
+  "[rcode]": "",
+  "[req_data]": "<BINARY>",
+  "[request]": "",
+  "[request_ts]": "",
+  "[confirmation]": "",
+  "[confirmation_ts]": "",
+  "[response]": "",
+  "[response_ts]": ""
 }
 ```
-
-**Empty "" fields in JsonDpaRequest are optional and if present they are repeated and filled 
-in JsonDpaResponse.**
 
 JsonDpaResponse:
 
 ```json
 {
   "ctype": "dpa",
-  "type": "raw-hd",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "raw_hdp",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "nadr": "<WORD>",
   "pnum": "<BYTE>",
   "pcmd": "<BYTE>",
-  "hwpid": "<WORD>",
-  "rcode": "<BYTE>",
+  "[hwpid]": "<WORD>",
+  "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
-  "[res-data]": "<BINARY>",
-  "request": "<BINARY>",
-  "request-ts": "<TIMESTAMP>",
-  "confirmation": "<BINARY>",
-  "confirmation-ts": "<TIMESTAMP>",
-  "response": "<BINARY>",
-  "response-ts": "<TIMESTAMP>",
+  "[res_data]": "<BINARY>",
+  "[request]": "<BINARY>",
+  "[request_ts]": "<TIMESTAMP>",
+  "[confirmation]": "<BINARY>",
+  "[confirmation_ts]": "<TIMESTAMP>",
+  "[response]": "<BINARY>",
+  "[response_ts]": "<TIMESTAMP>",
   "status": "<STRING>"
 }
 ```
@@ -257,9 +255,9 @@ JsonDpaResponse:
 This is a family of types holding DPA messages for standard periferies. Usage of these 
 types simplifies encoding and parsing of binary data transported from or to IQRF network. 
 Note it is not mandatory to use them and it is possible to transfer DPA messages in their 
-generic **raw** or **raw-hdp** form.
+generic **raw** or **raw_hdp** form.
 
-### std-per-thermometer
+### std_per_thermometer
 
 This is the type to communicate with the standard perifery **thermometer**.
 
@@ -268,56 +266,54 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-thermometer",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "std_per_thermometer",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "nadr": "<WORD>",
-  "cmd": "READ",
-  "hwpid": "<WORD>",
-  "request": "",
-  "request-ts": "",
-  "confirmation": "",
-  "confirmation-ts": "",
-  "response": "",
-  "response-ts": ""
+  "cmd": "read",
+  "[hwpid]": "<WORD>",
+  "[rcode]": "",
+  "[request]": "",
+  "[request_ts]": "",
+  "[confirmation]": "",
+  "[confirmation_ts]": "",
+  "[response]": "",
+  "[response_ts]": ""
 }
 ```
  
-**Empty "" fields in JsonDpaRequest are optional and if present they are repeated and filled 
-in JsonDpaResponse.**
-
 JsonDpaResponse:
 
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-thermometer",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "std_per_thermometer",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "nadr": "<WORD>",
-  "cmd": "READ",
-  "hwpid": "<WORD>",
-  "rcode": "<BYTE>",
+  "cmd": "read",
+  "[hwpid]": "<WORD>",
+  "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
   "temperature": "<FLOAT>",
-  "request": "<BINARY>",
-  "request-ts": "<TIMESTAMP>",
-  "confirmation": "<BINARY>",
-  "confirmation-ts": "<TIMESTAMP>",
-  "response": "<BINARY>",
-  "response-ts": "<TIMESTAMP>",
+  "[request]": "<BINARY>",
+  "[request_ts]": "<TIMESTAMP>",
+  "[confirmation]": "<BINARY>",
+  "[confirmation_ts]": "<TIMESTAMP>",
+  "[response]": "<BINARY>",
+  "[response_ts]": "<TIMESTAMP>",
   "status": "<STRING>"
 }
 
 ```
 **cmd**
 Is command string:
-- READ
+- read
 
 **temperature**
 Is the measured temperature value in Celsius degrees.
 
-### std-per-ledg & std-per-ledr
+### std_per_ledg & std_per_ledr
 
 It controls LEDG, LEDR
 
@@ -326,65 +322,63 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-ledg",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "std_per_ledg",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "nadr": "<WORD>",
-  "cmd": "READ",
-  "hwpid": "<WORD>",
-  "request": "",
-  "request-ts": "",
-  "confirmation": "",
-  "confirmation-ts": "",
-  "response": "",
-  "response-ts": ""
-}
+  "cmd": "read",
+  "[hwpid]": "<WORD>",
+  "[rcode]": "",
+  "[request]": "",
+  "[request_ts]": "",
+  "[confirmation]": "",
+  "[confirmation_ts]": "",
+  "[response]": "",
+  "[response_ts]": ""
+}  
 ```
-
-**Empty "" fields in JsonDpaRequest are optional and if present they are repeated and filled 
-in JsonDpaResponse.**
 
 JsonDpaResponse:
 
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-ledg",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "std_per_ledg",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "nadr": "<WORD>",
   "cmd": "READ",
-  "hwpid": "<WORD>",
-  "rcode": "<BYTE>",
+  "[hwpid]": "<WORD>",
+  "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
-  "[led-state]": "<STRING>",
-  "request": "<BINARY>",
-  "request-ts": "<TIMESTAMP>",
-  "confirmation": "<BINARY>",
-  "confirmation-ts": "<TIMESTAMP>",
-  "response": "<BINARY>",
-  "response-ts": "<TIMESTAMP>",
+  "[led_state]": "<STRING>",
+  "[request]": "<BINARY>",
+  "[request_ts]": "<TIMESTAMP>",
+  "[confirmation]": "<BINARY>",
+  "[confirmation_ts]": "<TIMESTAMP>",
+  "[response]": "<BINARY>",
+  "[response_ts]": "<TIMESTAMP>",
   "status": "<STRING>"
 }
 ```
 
 **type**
-- std-per-ledg
-- std-per-ledr
+- std_per_ledg
+- std_per_ledr
 
 **cmd**
 Is command string:
-- OFF
-- ON
-- GET
-- PULSE
+- off
+- on
+- get
+- pulse
 
-**led-state**
-Is string with the led state :
+**led_state**
+Is string with the led state:
 - off
 - on
 
-### std-per-frc
+### std_per_frc
 
 Is for FRC commands. Not all features of FRC is implemented to JsonMessages
 
@@ -393,65 +387,63 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-frc",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "std_per_frc",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "cmd": "<STRING>",
-  "hwpid": "<WORD>",
-  "[frc-cmd]": "<STRING>",
-  "[frc-type]": "<STRING>",
-  "[frc-user]": "<INT>",
-  "[user-data]": "<BINARY>",
-  "request": "",
-  "request-ts": "",
-  "confirmation": "",
-  "confirmation-ts": "",
-  "response": "",
-  "response-ts": ""
+  "[hwpid]": "<WORD>",
+  "[rcode]": "",
+  "[frc_cmd]": "<STRING>",
+  "[frc_type]": "<STRING>",
+  "[frc_user]": "<INT>",
+  "[user_data]": "<BINARY>",
+  "[request]": "",
+  "[request_ts]": "",
+  "[confirmation]": "",
+  "[confirmation_ts]": "",
+  "[response]": "",
+  "[response_ts]": ""
 }
 ```
-
-**Empty "" fields in JsonDpaRequest are optional and if present they are repeated and filled 
-in JsonDpaResponse.**
 
 JsonDpaResponse:
 
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-frc",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "std_per_frc",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "cmd": "<STRING>",
-  "hwpid": "<WORD>",
-  "rcode": "<BYTE>",
+  "[hwpid]": "<WORD>",
+  "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
-  "[frc-cmd]": "<STRING>",
-  "[frc-type]": "<STRING>",
-  "[frc-data]": "<INT>",
-  "values": "<BINARY>",
-  "request": "<BINARY>",
-  "request-ts": "<TIMESTAMP>",
-  "confirmation": "<BINARY>",
-  "confirmation-ts": "<TIMESTAMP>",
-  "response": "<BINARY>",
-  "response-ts": "<TIMESTAMP>",
+  "[frc_cmd]": "<STRING>",
+  "[frc_type]": "<STRING>",
+  "[frc_user]": "<INT>",
+  "frc_data": "<BINARY>",
+  "[request]": "<BINARY>",
+  "[request_ts]": "<TIMESTAMP>",
+  "[confirmation]": "<BINARY>",
+  "[confirmation_ts]": "<TIMESTAMP>",
+  "[response]": "<BINARY>",
+  "[response_ts]": "<TIMESTAMP>",
   "status": "<STRING>"
 }
 ```
 
-The message has to have predefined **frc-cmd** or the pair **frc-type** and **frc-user** 
-for user-defined FRC commands. If defined **frc-cmd** the pair **frc-type** and **frc-user** 
+The message has to have predefined **frc_cmd** or the pair **frc_type** and **frc_user** 
+for user-defined FRC commands. If defined **frc_cmd** the pair **frc_type** and **frc_user** 
 in case are ignored and may be omitted.
 
 **cmd**
 Is command string:
-- SEND
-- EXTRARESULT
-- SEND_SELECTIVE
-- SET_PARAMS
+- send
+- extraresult
+- send_selective
+- set_params
 
-**frc-cmd**
+**frc_cmd**
 Is predefined FRC command:
 - Prebonding
 - UART_SPI_data
@@ -462,153 +454,99 @@ Is predefined FRC command:
 - MemoryReadPlus1
 - FrcResponseTime
 
-**frc-type**
+**frc_type**
 Is FRC type:
 
-- GET_BIT2
-- GET_BYTE
-- GET_BYTE2
+- get_bit2
+- get_byte
+- get_byte2
 
-**frc-user**
+**frc_user**
 Number defining user FRC. Starts from zero and it is added to user spans as defined in 
-FRC doc [TODO]
+FRC [documentation](http://www.iqrf.org/DpaTechGuide/#10.9%20User%20FRC%20Codes).
 
-**values**
+**frc_data**
 Returned data
 
-### std-per-io
+### std_per_io
 
-Is for IO messages. Just single I/O pin can be controlled for now. Not all features of IO 
-is implemented to JsonMessages.
+Is for IO messages. Just single I/O pin can be controlled for now. Not all features of 
+IO is implemented to JsonMessages.
 
 JsonDpaRequest:
 
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-io",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "std_per_io",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "nadr": "<WORD>",
   "cmd": "<STRING>",
-  "hwpid": "<WORD>",
+  "[hwpid]": "<WORD>",
+  "[rcode]": "",
   "port": "<STRING>",
   "bit": "<INT>",
   "[inp]": "<BOOL>",
-  "request": "",
-  "request-ts": "",
-  "confirmation": "",
-  "confirmation-ts": "",
-  "response": "",
-  "response-ts": ""
+  "[request]": "",
+  "[request_ts]": "",
+  "[confirmation]": "",
+  "[confirmation_ts]": "",
+  "[response]": "",
+  "[response_ts]": ""
 }
 ```
-
-**Empty "" fields in JsonDpaRequest are optional and if present they are repeated and filled 
-in JsonDpaResponse.**
 
 JsonDpaResponse:
 
 ```json
 {
   "ctype": "dpa",
-  "type": "std-per-io",
-  "msgid": "1",
-  "timeout": "1000",
+  "type": "std_per_io",
+  "msgid": "<STRING>",
+  "[timeout]": "<INT>",
   "nadr": "<WORD>",
   "cmd": "<STRING>",
-  "hwpid": "<WORD>",
-  "rcode": "<BYTE>",
+  "[hwpid]": "<WORD>",
+  "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
   "port": "<STRING>",
   "bit": "<INT>",
   "[inp]": "<BOOL>",
   "[val]": "<BOOL>",
-  "request": "<BINARY>",
-  "request-ts": "<TIMESTAMP>",
-  "confirmation": "<BINARY>",
-  "confirmation-ts": "<TIMESTAMP>",
-  "response": "<BINARY>",
-  "response-ts": "<TIMESTAMP>",
+  "[request]": "<BINARY>",
+  "[request_ts]": "<TIMESTAMP>",
+  "[confirmation]": "<BINARY>",
+  "[confirmation_ts]": "<TIMESTAMP>",
+  "[response]": "<BINARY>",
+  "[response_ts]": "<TIMESTAMP>",
   "status": "<STRING>"
 }
 ```
 
 **cmd**
 Is command string:
-- DIRECTION
-- SET
-- GET
+- direction
+- set
+- get
 
 **port**
 It defines port:
-- PORTA
-- PORTB
-- PORTC
-- PORTE
-- WPUB
-- WPUE
+- porta
+- portb
+- portc
+- porte
+- wpub
+- wpue
 
 **bit**
 It defines bit 0-7
 
 **inp**
-If true it is input else output. It is used with command DIRECTION 
+If true it is input else output. It is used with command direction 
 
 **val**
-Holds pin state. It is used with command SET and GET
-
-### std-per-os
-
-Is for OS messages. Just a prototype now without functionality
-
-JsonDpaRequest:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-os",
-  "msgid": "1",
-  "timeout": "1000",
-  "nadr": "<WORD>",
-  "cmd": "<STRING>",
-  "hwpid": "<WORD>"
-}
-```
-
-JsonDpaResponse:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-os",
-  "msgid": "1",
-  "timeout": "1000",
-  "nadr": "<WORD>",
-  "cmd": "<STRING>",
-  "hwpid": "<WORD>",
-  "rcode": "<BYTE>",
-  "dpaval": "<BYTE>",
-  ...
-  "status": "<STRING>"
-}
-```
-
-**cmd**
-Is command string:
-- READ
-- RESET
-- READ_CFG
-- RFPGM
-- SLEEP
-- BATCH
-- SET_USEC
-- SET_MID
-- RESTART
-- WRITE_CFG_BYTE
-- LOAD_CODE
-- WRITE_CFG
+Holds pin state. It is used with command set and get
 
 ## Predefined standard device types
-
 TODO
