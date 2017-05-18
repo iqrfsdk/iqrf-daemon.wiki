@@ -92,7 +92,8 @@ See detailed description of the category at:
 [JsonStructureSched-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureSched-v1)
 
 ### conf
-TODO
+See detailed description of the category at:
+[JsonStructureConf-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureConf-v1)
 
 ### stat
 TODO
