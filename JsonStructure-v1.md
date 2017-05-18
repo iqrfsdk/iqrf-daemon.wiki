@@ -39,9 +39,9 @@ Example of a message declaration:
 {
   "ctype": "<STRING>",
   "type": "<STRING>",
-  "node": "<INT>",
-  "pnum": "<BYTE>",
-  "[hwpid]": "<WORD>",
+  "node": "<STRING>",
+  "pnum": "<STRING>",
+  "[hwpid]": "<STRING>",
   "value": "<FLOAT>",
   "flag": "<BOOL>",
   "data": "<BINARY>",
@@ -57,7 +57,7 @@ Valid message instance of the declaration above:
 {
   "ctype": "dpa",
   "type": "something",
-  "node": 1,
+  "node": "01",
   "pnum": "0a",
   "hwpid": "ffff",
   "value": 25.1,

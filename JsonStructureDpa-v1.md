@@ -35,16 +35,16 @@ The parameters special for a particular message type are described in following 
  in the counterpart JsonDpaResponse. Then it can be used by the sender to match outgoing and 
  incoming messages.
 
-- `"nadr": "<INT>"`
+- `"nadr": "<STRING>"`
  is the node address as defined in "foursome".
 
-- `"pnum": "<BYTE>"`
+- `"pnum": "<STRING>"`
  is periphery number as defined in "foursome".
 
-- `"pcmd": "<BYTE>"`
+- `"pcmd": "<STRING>"`
  is periphery command as defined in "foursome".
 
-- `"hwpid": "<WORD>"`
+- `"hwpid": "<STRING>"`
  is hardware profile identification as defined in "foursome". It can be optional, in this case 
  the default value is `ffff`.
 
@@ -210,10 +210,10 @@ JsonDpaRequest:
   "type": "raw_hdp",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<WORD>",
-  "pnum": "<BYTE>",
-  "pcmd": "<BYTE>",
-  "[hwpid]": "<WORD>",
+  "nadr": "<STRING>",
+  "pnum": "<STRING>",
+  "pcmd": "<STRING>",
+  "[hwpid]": "<STRING>",
   "[rcode]": "",
   "[req_data]": "<BINARY>",
   "[request]": "",
@@ -233,10 +233,10 @@ JsonDpaResponse:
   "type": "raw_hdp",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<WORD>",
-  "pnum": "<BYTE>",
-  "pcmd": "<BYTE>",
-  "[hwpid]": "<WORD>",
+  "nadr": "<STRING>",
+  "pnum": "<STRING>",
+  "pcmd": "<STRING>",
+  "[hwpid]": "STRING>",
   "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
   "[res_data]": "<BINARY>",
@@ -269,9 +269,9 @@ JsonDpaRequest:
   "type": "std_per_thermometer",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<WORD>",
+  "nadr": "<STRING>",
   "cmd": "read",
-  "[hwpid]": "<WORD>",
+  "[hwpid]": "<STRING>",
   "[rcode]": "",
   "[request]": "",
   "[request_ts]": "",
@@ -290,9 +290,9 @@ JsonDpaResponse:
   "type": "std_per_thermometer",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<WORD>",
+  "nadr": "<STRING>",
   "cmd": "read",
-  "[hwpid]": "<WORD>",
+  "[hwpid]": "<STRING>",
   "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
   "temperature": "<FLOAT>",
@@ -325,9 +325,9 @@ JsonDpaRequest:
   "type": "std_per_ledg",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<WORD>",
+  "nadr": "<STRING>",
   "cmd": "read",
-  "[hwpid]": "<WORD>",
+  "[hwpid]": "<STRING>",
   "[rcode]": "",
   "[request]": "",
   "[request_ts]": "",
@@ -346,8 +346,8 @@ JsonDpaResponse:
   "type": "std_per_ledg",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<WORD>",
-  "cmd": "READ",
+  "nadr": "<STRING>",
+  "cmd": "read",
   "[hwpid]": "<WORD>",
   "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
@@ -391,7 +391,7 @@ JsonDpaRequest:
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "cmd": "<STRING>",
-  "[hwpid]": "<WORD>",
+  "[hwpid]": "<STRING>",
   "[rcode]": "",
   "[frc_cmd]": "<STRING>",
   "[frc_type]": "<STRING>",
@@ -415,7 +415,7 @@ JsonDpaResponse:
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "cmd": "<STRING>",
-  "[hwpid]": "<WORD>",
+  "[hwpid]": "<STRING>",
   "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
   "[frc_cmd]": "<STRING>",
@@ -481,9 +481,9 @@ JsonDpaRequest:
   "type": "std_per_io",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<WORD>",
+  "nadr": "<STRING>",
   "cmd": "<STRING>",
-  "[hwpid]": "<WORD>",
+  "[hwpid]": "<STRING>",
   "[rcode]": "",
   "port": "<STRING>",
   "bit": "<INT>",
@@ -505,9 +505,9 @@ JsonDpaResponse:
   "type": "std_per_io",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<WORD>",
+  "nadr": "<STRING>",
   "cmd": "<STRING>",
-  "[hwpid]": "<WORD>",
+  "[hwpid]": "<STRING>",
   "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
   "port": "<STRING>",
