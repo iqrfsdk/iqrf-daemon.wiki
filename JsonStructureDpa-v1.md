@@ -548,5 +548,66 @@ If true it is input else output. It is used with command direction
 **val**
 Holds pin state. It is used with command set and get
 
+`Work in progress!`
+
 ## Predefined standard device types
-TODO
+
+### Standard Sensor
+
+This is for standard sensor device Protronix as one concrete example.
+
+JsonDpaRequest:
+
+```json
+{
+  "ctype":"dpa",
+  "type":"std_dev_sen",
+  "msgid":"<STRING>",
+  "[timeout]":"<INT>",
+  "nadr":"<STRING>",
+  "cmd":"<STRING>",
+  "device":"<STRING>",
+  "[hwpid]":"<STRING>",
+  "[temperature]":"",
+  "[humidity]":"",
+  "[co2]":"",
+  "[request]": "",
+  "[request_ts]": "",
+  "[confirmation]": "",
+  "[confirmation_ts]": "",
+  "[response]": "",
+  "[response_ts]": ""
+}
+```
+
+JsonDpaResponse:
+
+```json
+{
+  "ctype":"dpa",
+  "type":"std_dev_sen",
+  "msgid":"<STRING>",
+  "[timeout]":"<INT>",
+  "nadr":"<STRING>",
+  "cmd":"<STRING>",
+  "device":"<STRING>",
+  "[hwpid]":"<STRING>",
+  "[temperature]":"<FLOAT>",
+  "[humidity]":"<INT>",
+  "[co2]":"<INT>",
+  "[request]": "<BINARY>",
+  "[request_ts]": "<TIMESTAMP>",
+  "[confirmation]": "<BINARY>",
+  "[confirmation_ts]": "<TIMESTAMP>",
+  "[response]": "<BINARY>",
+  "[response_ts]": "<TIMESTAMP>",
+  "status": "<STRING>"
+}
+```
+
+**cmd**
+Is command string:
+- enumerate
+- read
+- readt
+
