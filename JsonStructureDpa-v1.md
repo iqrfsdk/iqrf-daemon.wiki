@@ -198,7 +198,7 @@ JsonDpaResponse:
 }
 ```
 
-### raw_hdp
+### raw-hdp
 
 This is more detailed generic type to hold DPA message. It has per-parsed DPA message header:
 
@@ -207,7 +207,7 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "raw_hdp",
+  "type": "raw-hdp",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "nadr": "<STRING>",
@@ -230,7 +230,7 @@ JsonDpaResponse:
 ```json
 {
   "ctype": "dpa",
-  "type": "raw_hdp",
+  "type": "raw-hdp",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "nadr": "<STRING>",
@@ -255,9 +255,9 @@ JsonDpaResponse:
 This is a family of types holding DPA messages for standard periferies. Usage of these 
 types simplifies encoding and parsing of binary data transported from or to IQRF network. 
 Note it is not mandatory to use them and it is possible to transfer DPA messages in their 
-generic **raw** or **raw_hdp** form.
+generic **raw** or **raw-hdp** form.
 
-### std_per_thermometer
+### std-per-thermometer
 
 This is the type to communicate with the standard perifery **thermometer**.
 
@@ -266,7 +266,7 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "std_per_thermometer",
+  "type": "std-per-thermometer",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "nadr": "<STRING>",
@@ -287,7 +287,7 @@ JsonDpaResponse:
 ```json
 {
   "ctype": "dpa",
-  "type": "std_per_thermometer",
+  "type": "std-per-thermometer",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "nadr": "<STRING>",
@@ -313,7 +313,7 @@ Is command string:
 **temperature**
 Is the measured temperature value in Celsius degrees.
 
-### std_per_ledg & std_per_ledr
+### std-per-ledg & std-per-ledr
 
 It controls LEDG, LEDR
 
@@ -322,7 +322,7 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "std_per_ledg",
+  "type": "std-per-ledg",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "nadr": "<STRING>",
@@ -343,7 +343,7 @@ JsonDpaResponse:
 ```json
 {
   "ctype": "dpa",
-  "type": "std_per_ledg",
+  "type": "std-per-ledg",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "nadr": "<STRING>",
@@ -363,8 +363,8 @@ JsonDpaResponse:
 ```
 
 **type**
-- std_per_ledg
-- std_per_ledr
+- std-per-ledg
+- std-per-ledr
 
 **cmd**
 Is command string:
@@ -378,7 +378,7 @@ Is string with the led state:
 - off
 - on
 
-### std_per_frc
+### std-per-frc
 
 Is for FRC commands. Not all features of FRC is implemented to JsonMessages
 
@@ -387,7 +387,7 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "std_per_frc",
+  "type": "std-per-frc",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "cmd": "<STRING>",
@@ -411,7 +411,7 @@ JsonDpaResponse:
 ```json
 {
   "ctype": "dpa",
-  "type": "std_per_frc",
+  "type": "std-per-frc",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "cmd": "<STRING>",
@@ -478,7 +478,7 @@ JsonDpaRequest:
 ```json
 {
   "ctype": "dpa",
-  "type": "std_per_io",
+  "type": "std-per-io",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "nadr": "<STRING>",
@@ -502,7 +502,7 @@ JsonDpaResponse:
 ```json
 {
   "ctype": "dpa",
-  "type": "std_per_io",
+  "type": "std-per-io",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
   "nadr": "<STRING>",
@@ -561,7 +561,7 @@ JsonDpaRequest:
 ```json
 {
   "ctype":"dpa",
-  "type":"std_dev_sen",
+  "type":"std-dev-sen",
   "msgid":"<STRING>",
   "[timeout]":"<INT>",
   "nadr":"<STRING>",
@@ -585,7 +585,7 @@ JsonDpaResponse:
 ```json
 {
   "ctype":"dpa",
-  "type":"std_dev_sen",
+  "type":"std-dev-sen",
   "msgid":"<STRING>",
   "[timeout]":"<INT>",
   "nadr":"<STRING>",
@@ -610,4 +610,3 @@ Is command string:
 - enumerate
 - read
 - readt
-

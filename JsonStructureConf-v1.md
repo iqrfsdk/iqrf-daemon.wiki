@@ -54,11 +54,16 @@ additions:
 | 0 | STATUS_NO_ERROR | |
 TODO
 
-## Components
+## Components 
 
-### Config
+We have not yet designed which component`s properties are to be configuerd in runtime.
+There are also security measures to be considered.
 
-Configuration of the main config.json
+*Input from real world deployment very much appreciated!*
+
+### TracerFile
+
+Runtime configuration of the main TracerFile.json as for illustration just now.
 
 JsonConfigRequest:
 
@@ -67,20 +72,11 @@ JsonConfigRequest:
   "ctype": "conf",
   "type": "cfg_admin",
   "msgid": "<STRING>",
-  "cfgid": "config_main",
+  "cfgid": "config_tracer_file",
   "properties":{
-    "[configuration_ver]": "<STRING>",
-    "[configuration_dir]": "<STRING>",
-    "[watchdog_timeout_milis]": "<INT>",
-    "[tracer_file_enable]":"<BOOL>",
-    "[iqrf_interface_enable]":"<BOOL>",
-    "[udp_messaging_enable]":"<BOOL>",
-    "[mqtt_messaging_enable]":"<BOOL>",
-    "[mq_messaging_enable]":"<BOOL>",
-    "[scheduler_enable]":"<BOOL>",
-    "[simple_serializer_enable]":"<BOOL>",
-    "[json_serializer_enable]":"<BOOL>",
-    "[base_service_enable]":"<BOOL>"
+    "[trace_file_name]": "<STRING>",
+    "[trace_file_size]": "<INT>",
+    "[verbosity_level]": "<STRING>"
   } 
 }
 ```
@@ -92,20 +88,11 @@ JsonConfigResponse:
   "ctype": "conf",
   "type": "cfg_admin",
   "msgid": "<STRING>",
-  "cfgid": "config_main",
+  "cfgid": "config_tracer_file",
   "properties":{
-    "[configuration_ver]": "<STRING>",
-    "[configuration_dir]": "<STRING>",
-    "[watchdog_timeout_milis]": "<INT>",
-    "[tracer_file_enable]":"<BOOL>",
-    "[iqrf_interface_enable]":"<BOOL>",
-    "[udp_messaging_enable]":"<BOOL>",
-    "[mqtt_messaging_enable]":"<BOOL>",
-    "[mq_messaging_enable]":"<BOOL>",
-    "[scheduler_enable]":"<BOOL>",
-    "[simple_serializer_enable]":"<BOOL>",
-    "[json_serializer_enable]":"<BOOL>",
-    "[base_service_enable]":"<BOOL>"
+    "[trace_file_name]": "<STRING>",
+    "[trace_file_size]": "<INT>",
+    "[verbosity_level]": "<STRING>"
   },
   "status": "<STRING>"
 }
