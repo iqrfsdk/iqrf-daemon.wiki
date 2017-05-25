@@ -87,6 +87,9 @@ It defines the category itself and the daemon uses it to select matching parser 
 See detailed description of the category at:
 [JsonStructureDpa-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureDpa-v1)
 
+See examples of the category at:
+[JsonStructureDpa-Examples](https://github.com/iqrfsdk/iot-starter-kit/tree/master/workshop/json-messages)
+
 ### sched
 See detailed description of the category at:
 [JsonStructureSched-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureSched-v1)
