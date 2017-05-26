@@ -70,7 +70,7 @@ JsonConfigRequest:
 ```json
 {
   "ctype": "conf",
-  "type": "cfg_admin",
+  "type": "cfg-admin",
   "msgid": "<STRING>",
   "cfgid": "config_tracer_file",
   "properties":{
@@ -86,7 +86,7 @@ JsonConfigResponse:
 ```json
 {
   "ctype": "conf",
-  "type": "cfg_admin",
+  "type": "cfg-admin",
   "msgid": "<STRING>",
   "cfgid": "config_tracer_file",
   "properties":{
@@ -94,6 +94,35 @@ JsonConfigResponse:
     "[trace_file_size]": "<INT>",
     "[verbosity_level]": "<STRING>"
   },
+  "status": "<STRING>"
+}
+```
+
+## Gateway runtime parameters
+
+There is a mode in which gateway operates.
+
+### Mode
+
+JsonConfigRequest:
+
+```json
+{
+  "ctype": "conf",
+  "type": "mode",
+  "msgid": "<STRING>",
+  "cmd": "<STRING>"
+}
+```
+
+JsonConfigResponse:
+
+```json
+{
+  "ctype": "conf",
+  "type": "mode",
+  "msgid": "<STRING>",
+  "cmd": "<STRING>",
   "status": "<STRING>"
 }
 ```

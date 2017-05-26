@@ -69,7 +69,7 @@ JsonSchedulerRequest:
 ```json
 {
   "ctype": "sched",
-  "type": "add_task",
+  "type": "add-task",
   "msgid": "<STRING>",
   "time_pattern": "<STRING>",
   "service": "<STRING>",
@@ -82,7 +82,7 @@ JsonSchedulerResponse:
 ```json
 {
   "ctype": "sched",
-  "type": "add_task",
+  "type": "add-task",
   "msgid": "<STRING>",
   "service": "<STRING>",
   "taskid": "<INT>",
@@ -99,7 +99,7 @@ JsonSchedulerRequest:
 ```json
 {
   "ctype": "sched",
-  "type": "add_task_periodic",
+  "type": "add-task-periodic",
   "msgid": "<STRING>",
   "time_period": "<INT>",
   "service": "<STRING>",
@@ -112,7 +112,7 @@ JsonSchedulerResponse:
 ```json
 {
   "ctype": "sched",
-  "type": "add_task_periodic",
+  "type": "add-task-periodic",
   "msgid": "<STRING>",
   "time_period": "<INT>",
   "service": "<STRING>",
@@ -130,7 +130,7 @@ JsonSchedulerRequest:
 ```json
 {
   "ctype": "sched",
-  "type": "list_tasks",
+  "type": "list-tasks",
   "msgid": "<STRING>",
   "service": "<STRING>",
 }
@@ -141,7 +141,7 @@ JsonSchedulerResponse:
 ```json
 {
   "ctype": "sched",
-  "type": "list_tasks",
+  "type": "list-tasks",
   "msgid": "<STRING>",
   "service": "<STRING>",
   "list": ["<INT>"],
@@ -158,7 +158,7 @@ JsonSchedulerRequest:
 ```json
 {
   "ctype": "sched",
-  "type": "get_task",
+  "type": "get-task",
   "msgid": "<STRING>",
   "taskid": "<INT>"
 }
@@ -169,7 +169,7 @@ JsonSchedulerResponse:
 ```json
 {
   "ctype": "sched",
-  "type": "get_task",
+  "type": "get-task",
   "msgid": "<STRING>",
   "taskid": "<INT>",
   "task": "<STRING>|<JSON>",
@@ -186,7 +186,7 @@ JsonSchedulerRequest:
 ```json
 {
   "ctype": "sched",
-  "type": "remove_task",
+  "type": "remove-task",
   "msgid": "<STRING>",
   "taskid": "<INT>"
 }
@@ -197,7 +197,7 @@ JsonSchedulerResponse:
 ```json
 {
   "ctype": "sched",
-  "type": "remove_task",
+  "type": "remove-task",
   "msgid": "<STRING>",
   "taskid": "<INT>",
   "status": "<STRING>"
@@ -213,7 +213,7 @@ JsonSchedulerRequest:
 ```json
 {
   "ctype": "sched",
-  "type": "remove_tasks_all",
+  "type": "remove-tasks-all",
   "msgid": "<STRING>",
   "service": "<STRING>"
 }
@@ -224,7 +224,7 @@ JsonSchedulerResponse:
 ```json
 {
   "ctype": "sched",
-  "type": "remove_tasks_all",
+  "type": "remove-tasks-all",
   "msgid": "<STRING>",
   "service": "<STRING>",
   "taskid_list": ["<INT>"],
