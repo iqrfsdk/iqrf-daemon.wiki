@@ -99,4 +99,5 @@ See detailed description of the category at:
 [JsonStructureConf-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureConf-v1)
 
 ### stat
-TODO
+See detailed description of the category at:
+[JsonStructureConf-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureStat-v1)
