@@ -68,15 +68,15 @@ Properties from coordinator point of view. JSON format of the ```stat``` attribu
 
 ```json
 {
-  "rx_packets": <INT>,    // number of packets successfuly received (node - > coord)
-  "tx_packets": <INT>,    // number of packets successfuly transmited (coord -> node)
-  "rx_bytes": <INT>,      // number of bytes successfuly received (node - > coord)
-  "tx_bytes": <INT>,      // number of bytes successfuly transmited (coord -> node)
-  "broadcasts": <INT>,    // number of broadcasts transmitted by the node (and received by coordinator)
-  "timeouted": <INT>,     // number of packets timeouted (coord -> node)
-  "RSSI": <INT>,          // RSSI from the last communication node directly communicating with coordinator (can also be the same node)
-  "rx_timestamp": <INT>,  // unix timestamp of the last successfuly received packet (coord -> node)
-  "tx_timestamp": <INT>   // unix timestamp of the last successfuly transmited packet (node -> coord)
+  "rx_packets": "<INT>",    // number of packets successfuly received (node - > coord)
+  "tx_packets": "<INT>",    // number of packets successfuly transmited (coord -> node)
+  "rx_bytes": "<INT>",      // number of bytes successfuly received (node - > coord)
+  "tx_bytes": "<INT>",      // number of bytes successfuly transmited (coord -> node)
+  "broadcasts": "<INT>",    // number of broadcasts transmitted by the node (and received by coordinator)
+  "timeouted": "<INT>",     // number of packets timeouted (coord -> node)
+  "RSSI": "<INT>",          // RSSI from the last communication node directly communicating with coordinator (can also be the same node)
+  "rx_timestamp": "<INT>",  // unix timestamp of the last successfuly received packet (coord -> node)
+  "tx_timestamp": "<INT>"   // unix timestamp of the last successfuly transmited packet (node -> coord)
 }
 ```
 
