@@ -66,7 +66,7 @@ JsonStatResponse:
 
 Properties from coordinator point of view. JSON format of the ```stat``` attribute collected for node with address ```naddr```:
 
-```json
+```
 {
   "rx_packets": "<INT>",    // number of packets successfuly received (node - > coord)
   "tx_packets": "<INT>",    // number of packets successfuly transmited (coord -> node)
