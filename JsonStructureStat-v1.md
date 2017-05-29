@@ -171,7 +171,7 @@ JsonStatRequest:
 
 JsonStatResponse:
 
-```json
+```
 {
   "ctype": "stat",
   "type": "ping-node",
