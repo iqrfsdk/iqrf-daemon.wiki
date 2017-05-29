@@ -107,14 +107,14 @@ JsonStatResponse:
 
 Properties from coordinator point of view. JSON format of the ```stat``` attribute with statistics collected from all the nodes.
 
-```json
+```
 {
-  "rx_packets": <INT>,    // number of packets successfuly received (node - > coord)
-  "tx_packets": <INT>,    // number of packets successfuly transmited (coord -> node)
-  "rx_bytes": <INT>,      // number of bytes successfuly received (node - > coord)
-  "tx_bytes": <INT>,      // number of bytes successfuly transmited (coord -> node)
-  "broadcasts": <INT>,    // number of broadcasts transmitted by the node (and received by coordinator)
-  "timeouted": <INT>,     // number of packets timeouted (coord -> node)
+  "rx_packets": "<INT>",    // number of packets successfuly received (node - > coord)
+  "tx_packets": "<INT>",    // number of packets successfuly transmited (coord -> node)
+  "rx_bytes": "<INT>",      // number of bytes successfuly received (node - > coord)
+  "tx_bytes": "<INT>",      // number of bytes successfuly transmited (coord -> node)
+  "broadcasts": "<INT>",    // number of broadcasts transmitted by the node (and received by coordinator)
+  "timeouted": "<INT>",     // number of packets timeouted (coord -> node)
 }
 ```
 
@@ -149,8 +149,8 @@ JSON format of the ```stat``` attribute with the state of IQRF network.
 {
   "bonded_nodes": [<STRING>],     // list of bonded nodes
   "discovered_node": [<STRING>],  // list of discovered nodes
-  "logical_topology" <JSON>,      // json record in the format {'node': 'parent', ...}
-  "interface_errors": <INT>,      // number of IQRF interface errors (on SPI or CDC)
+  "logical_topology" "<JSON>",      // json record in the format {'node': 'parent', ...}
+  "interface_errors": "<INT>",      // number of IQRF interface errors (on SPI or CDC)
 }
 ```
 
