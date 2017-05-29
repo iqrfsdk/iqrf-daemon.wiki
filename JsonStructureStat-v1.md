@@ -145,7 +145,7 @@ JsonStatResponse:
 
 JSON format of the ```stat``` attribute with the state of IQRF network.
 
-```json
+```
 {
   "bonded_nodes": [<STRING>],     // list of bonded nodes
   "discovered_node": [<STRING>],  // list of discovered nodes
@@ -171,7 +171,7 @@ JsonStatRequest:
 
 JsonStatResponse:
 
-```
+```json
 {
   "ctype": "stat",
   "type": "ping-node",
