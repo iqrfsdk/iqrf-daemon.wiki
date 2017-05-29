@@ -100,4 +100,4 @@ See detailed description of the category at:
 
 ### stat
 See detailed description of the category at:
-[JsonStructureConf-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureStat-v1)
+[JsonStructureStat-v1](https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureStat-v1)
