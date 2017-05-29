@@ -149,8 +149,8 @@ JSON format of the ```stat``` attribute with the state of IQRF network.
 {
   "bonded_nodes": [<STRING>],     // list of bonded nodes
   "discovered_node": [<STRING>],  // list of discovered nodes
-  "logical_topology" "<JSON>",      // json record in the format {'node': 'parent', ...}
-  "interface_errors": "<INT>",      // number of IQRF interface errors (on SPI or CDC)
+  "logical_topology" "<JSON>",    // json record in the format {'node': 'parent', ...}
+  "interface_errors": "<INT>",    // number of IQRF interface errors (on SPI or CDC)
 }
 ```
 
