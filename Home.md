@@ -13,6 +13,7 @@
 ## Version 2
 
 - Small robust core
+- Plug-in architecture
 - Extendibility
 - Scalable by configuration
 - Flexibility
