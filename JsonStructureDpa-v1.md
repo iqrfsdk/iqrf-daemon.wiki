@@ -548,65 +548,186 @@ If true it is input else output. It is used with command direction
 **val**
 Holds pin state. It is used with command set and get
 
-`Work in progress!`
 
 ## Predefined standard device types
 
+**Work in progress!**
+
 ### Standard Sensor
 
-This is for standard sensor device Protronix as one concrete example.
+The examples bellow are still under discussions. They are rather with "real" values then formal description used in previous chapters. We plan to introduce a repository with standard sensor types and their combination in devices enlisted by producers. Lets consider repository (just for examples bellow - it may be precised later):
+
+**Sensor types**
+
+Sensor  | sid | Value Type | Min | Max | Units
+--- | --- | --- | --- | --- | ---
+thermometer | 1 | 2 Bytes |  -2,048 | +2,048 | Celsius
+CO2 | 2 | 2 Bytes | 0 | 32,768 | ppm 
+humidity | 0x80 | 1 Byte | 0 | 118 | % 
+... | ... | ... | ... | ... | ... |
+
+
+**Standard Devices**
+
+Device | HWPID | Manufacturer 
+--- | --- | ---
+DD-CSE   | 0x0101 | Microrisc
+PRO1 | 0x0201 | Protronix
+... | ... | ... |
+
+**Sensor Mapping** (relation table between the previous ones)
+
+DEVICE | Bitmap Flag | Sensor | Name 
+--- | --- | ---
+PRO1   | 1 | thermometer | Temperature1
+PRO1   | 2 | CO2 | CO2_1
+PRO1   | 4 | humidity
+... | ... | ...
+
+
+#### ENUM command
 
 JsonDpaRequest:
 
 ```json
 {
-  "ctype":"dpa",
-  "type":"std-dev-sen",
-  "msgid":"<STRING>",
-  "[timeout]":"<INT>",
-  "nadr":"<STRING>",
-  "cmd":"<STRING>",
-  "device":"<STRING>",
-  "[hwpid]":"<STRING>",
-  "[temperature]":"",
-  "[humidity]":"",
-  "[co2]":"",
-  "[request]": "",
-  "[request_ts]": "",
-  "[confirmation]": "",
-  "[confirmation_ts]": "",
-  "[response]": "",
-  "[response_ts]": ""
+    "ctype": "dpa",
+    "type": "std-sen",
+    "nadr": "1",
+    "cmd": "ENUM",
+    "device": "PRO1"
 }
+
 ```
 
 JsonDpaResponse:
 
 ```json
 {
-  "ctype":"dpa",
-  "type":"std-dev-sen",
-  "msgid":"<STRING>",
-  "[timeout]":"<INT>",
-  "nadr":"<STRING>",
-  "cmd":"<STRING>",
-  "device":"<STRING>",
-  "[hwpid]":"<STRING>",
-  "[temperature]":"<FLOAT>",
-  "[humidity]":"<INT>",
-  "[co2]":"<INT>",
-  "[request]": "<BINARY>",
-  "[request_ts]": "<TIMESTAMP>",
-  "[confirmation]": "<BINARY>",
-  "[confirmation_ts]": "<TIMESTAMP>",
-  "[response]": "<BINARY>",
-  "[response_ts]": "<TIMESTAMP>",
-  "status": "<STRING>"
+    "ctype": "dpa",
+    "type": "std-sen",
+    "nadr": "0",
+    "cmd": "ENUM",
+    "device": "PRO1",
+    "sensors": [
+        {
+            "type": "Temperature",
+            "sid": 1
+        },
+        {
+            "type": "CO2",
+            "sid": 2
+        },
+        {
+            "type": "Humidity",
+            "sid": 128
+        }
+    ],
+    "status": "NO_ERROR"
 }
+
 ```
 
-**cmd**
-Is command string:
-- enumerate
-- read
-- readt
+#### READ command
+
+JsonDpaRequest:
+
+```json
+{
+    "ctype": "dpa",
+    "type": "std-sen",
+    "nadr": "1",
+    "cmd": "READ",
+    "device": "PRO1",
+    "sensors": [
+        "Temperature1",
+        "CO2_1",
+        "Humidity1"
+    ]
+}
+
+```
+
+JsonDpaResponse:
+
+```json
+{
+    "ctype": "dpa",
+    "type": "std-sen",
+    "nadr": "1",
+    "cmd": "READ",
+    "device": "PRO1",
+    "sensors": [
+        {
+            "name": "Temperature1",
+            "value": 3718.8125
+        },
+        {
+            "name": "CO2_1",
+            "value": 525.0
+        },
+        {
+            "name": "Humidity1",
+            "value": 40.0
+        }
+    ],
+    "status": "ERROR_DATA_LEN"
+}
+
+```
+
+#### READT command
+
+JsonDpaRequest:
+
+```json
+{
+    "ctype": "dpa",
+    "type": "std-sen",
+    "nadr": "1",
+    "cmd": "READT",
+    "device": "PRO1",
+    "sensors": [
+        "Temperature1",
+        "CO2_1",
+        "Humidity1"
+    ]
+}
+
+```
+
+JsonDpaResponse:
+
+```json
+{
+    "ctype": "dpa",
+    "type": "std-sen",
+    "nadr": "1",
+    "cmd": "READ",
+    "device": "PRO1",
+    "sensors": [
+        {
+            "type": "Temperature",
+            "name": "Temperature1",
+            "value": 22.375,
+            "units": "Celsius"
+        },
+        {
+            "type": "CO2",
+            "name": "CO2_1",
+            "value": 50000.0,
+            "units": "ppm"
+        },
+        {
+            "type": "Humidity",
+            "name": "Humidity1",
+            "value": 25.0,
+            "units": "%"
+        }
+    ],
+    "status": "NO_ERROR"
+}
+
+```
+
+to be continued ...
