@@ -578,11 +578,11 @@ PRO1 | 0x0201 | Protronix
 **Sensor Mapping** (relation table between the previous ones)
 
 DEVICE | Bitmap Flag | Sensor | Name 
---- | --- | ---
+--- | --- | --- | ---
 PRO1   | 1 | thermometer | Temperature1
 PRO1   | 2 | CO2 | CO2_1
-PRO1   | 4 | humidity
-... | ... | ...
+PRO1   | 4 | humidity | humidity1
+... | ... | ... | ...
 
 
 #### ENUM command
