@@ -30,7 +30,7 @@ The parameters special for a particular message type are described in following 
  is repated in the counterpart. Then it can be used by the sender to match outgoing and 
  incoming messages.
 
-- `"naddr": "<STRING>"`
+- `"nadr": "<STRING>"`
  is the node address as defined in "foursome".
 
 
@@ -39,7 +39,7 @@ The parameters special for a particular message type are described in following 
 
 ### node-stat
 
-Get statistics for a one particular node identified by ```naddr```.
+Get statistics for a one particular node identified by ```nadr```.
 
 JsonStatRequest:
 
@@ -48,7 +48,7 @@ JsonStatRequest:
   "ctype": "stat",
   "type": "node-stat",
   "msgid": "<STRING>",
-  "naddr": "<STRING>",
+  "nadr": "<STRING>",
 }
 ```
 
@@ -59,12 +59,12 @@ JsonStatResponse:
   "ctype": "stat",
   "type": "node-stat",
   "msgid": "<STRING>",
-  "naddr": "<STRING>",
+  "nadr": "<STRING>",
   "stat": "<JSON>"
 }
 ```
 
-Properties from coordinator point of view. JSON format of the ```stat``` attribute collected for node with address ```naddr```:
+Properties from coordinator point of view. JSON format of the ```stat``` attribute collected for node with address ```nadr```:
 
 ```
 {
@@ -72,7 +72,6 @@ Properties from coordinator point of view. JSON format of the ```stat``` attribu
   "tx_packets": "<INT>",    // number of packets successfuly transmited (coord -> node)
   "rx_bytes": "<INT>",      // number of bytes successfuly received (node - > coord)
   "tx_bytes": "<INT>",      // number of bytes successfuly transmited (coord -> node)
-  "broadcasts": "<INT>",    // number of broadcasts transmitted by the node (and received by coordinator)
   "timeouted": "<INT>",     // number of packets timeouted (coord -> node)
   "RSSI": "<INT>",          // RSSI from the last communication node directly communicating with coordinator (can also be the same node)
   "rx_timestamp": "<INT>",  // unix timestamp of the last successfuly received packet (coord -> node)
@@ -164,7 +163,7 @@ JsonStatRequest:
 {
   "ctype": "stat",
   "type": "ping-node",
-  "naddr": "<STRING>",
+  "nadr": "<STRING>",
   "msgid": "<STRING>"
 }
 ```
@@ -176,7 +175,7 @@ JsonStatResponse:
   "ctype": "stat",
   "type": "ping-node",
   "msgid": "<STRING>",
-  "naddr": "<STRING>",
+  "nadr": "<STRING>",
   "result": "<BOOL>"
 }
 ```
