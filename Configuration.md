@@ -37,6 +37,12 @@ $ cat config.json
      again by systemd service */
   "WatchDogTimeoutMilis": 10000,
 
+  /* Mode of Dpa message processing: operational | service | forwarding
+     operational - normal Dpa messages processing
+     service - exclusive access from IDE via UdpMessaging if configured
+     forwarding - all Dpa messaging is forwarded to IDE via UdpMessaging if configured*/
+  "Mode": "operational",
+
   /* Main configuration components that can be either enabled or disabled */
   "Components": [
     {
