@@ -115,7 +115,9 @@ cat IqrfInterface.json
 {
   /* Configure SPI(/dev/spidevX.Y) or CDC interface (/dev/ttyACMZ); 
      select X,Y or Z according to your system */
-  "IqrfInterface": "/dev/spidev2.0"
+  "IqrfInterface": "/dev/spidev2.0",
+  /* Default timeout for any DPA transaction */
+  "DpaHandlerTimeout": 500
 }
 ```
 
@@ -217,7 +219,13 @@ $ cat MqttMessaging.json
         "KeepAliveInterval": 20,
         "ConnectTimeout": 5,
         "MinReconnect": 1,
-        "MaxReconnect": 64
+        "MaxReconnect": 64,
+        "TrustStore": "server-ca.crt",
+        "KeyStore": "client.pem",
+        "PrivateKey": "client-privatekey.pem",
+        "PrivateKeyPassword": "",
+        "EnabledCipherSuites": "",
+        "EnableServerCertAuth": true
       }
     },
     {
@@ -291,7 +299,6 @@ $ cat JsonSerializer.json
       /* Parser instance name */
       "Name": "JsonSerializer",
       "Properties": {
-        "TODO": "todo"
       }
     }
   ]
@@ -311,7 +318,6 @@ $ cat SimpleSerializer.json
       /* Parser instance name */
       "Name": "SimpleSerializer",
       "Properties": {
-        "TODO": "todo"
       }
     }
   ]
@@ -349,37 +355,38 @@ $ cat Scheduler.json
          https://github.com/iqrfsdk/iqrf-daemon/wiki/JsonStructureDpa-v1
       */
       "message": {
-        "type": "std-per-ledg",
-        "nadr": 1,
-        "cmd": "PULSE",
-        "hwpid": "ffff",
-        "timeout": 200,
-        "msgid": "",
-        "request": ".",
-        "request-ts": "",
-        "response": ".",
-        "response-ts": "",
-        "confirmation": ".",
-        "confirmation-ts": ""
-      }
-    },
-    {
-      "time": "*/5 1 * * * * *",
-      "service": "BaseServiceForMQTT1",
-      "message": {
-        "type": "raw",
-        "request": "01.00.06.03.ff.ff"
+        "ctype":"dpa",
+        "type":"raw",
+        "msgid":"1",
+        "timeout":1000,
+        "request":"01.00.06.03.ff.ff",
+        "request_ts":"",
+        "confirmation":".",
+        "confirmation_ts":"",
+        "response":".",
+        "response_ts":""
       }
     },
     {
       "time": "*/5 * * * * * *",
       "service": "BaseServiceForMQTT1",
       "message": {
-        "type": "raw-hdp",
-        "nadr": 1,
+        "ctype":"dpa",
+        "type":"raw-hdp",
+        "msgid":"1",
+        "timeout":1000,
         /* Written in HEX format */
-        "pnum": "06",
-        "pcmd": "03"
+        "nadr":"01",
+        "pnum":"06",
+        "pcmd":"03",
+        "hwpid":"ffff",
+        "req_data":"",
+        "request":".",
+        "request_ts":"",
+        "confirmation":".",
+        "confirmation_ts":"",
+        "response":".",
+        "response_ts":""
       }
     }
   ]
