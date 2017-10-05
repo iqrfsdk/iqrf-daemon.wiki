@@ -250,340 +250,24 @@ JsonDpaResponse:
 }
 ```
 
-## Predefined standard perifery types
+## Predefined embedded perifery types
 
-This is a family of types holding DPA messages for standard periferies. Usage of these 
+This is a family of types holding DPA messages for embedded periferies. Usage of these 
 types simplifies encoding and parsing of binary data transported from or to IQRF network. 
 Note it is not mandatory to use them and it is possible to transfer DPA messages in their 
 generic **raw** or **raw-hdp** form.
 
-### std-per-thermometer
-
-This is the type to communicate with the standard perifery **thermometer**.
-
-JsonDpaRequest:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-thermometer",
-  "msgid": "<STRING>",
-  "[timeout]": "<INT>",
-  "nadr": "<STRING>",
-  "cmd": "read",
-  "[hwpid]": "<STRING>",
-  "[rcode]": "",
-  "[request]": "",
-  "[request_ts]": "",
-  "[confirmation]": "",
-  "[confirmation_ts]": "",
-  "[response]": "",
-  "[response_ts]": ""
-}
-```
- 
-JsonDpaResponse:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-thermometer",
-  "msgid": "<STRING>",
-  "[timeout]": "<INT>",
-  "nadr": "<STRING>",
-  "cmd": "read",
-  "[hwpid]": "<STRING>",
-  "[rcode]": "<BYTE>",
-  "dpaval": "<BYTE>",
-  "temperature": "<FLOAT>",
-  "[request]": "<BINARY>",
-  "[request_ts]": "<TIMESTAMP>",
-  "[confirmation]": "<BINARY>",
-  "[confirmation_ts]": "<TIMESTAMP>",
-  "[response]": "<BINARY>",
-  "[response_ts]": "<TIMESTAMP>",
-  "status": "<STRING>"
-}
-
-```
-**cmd**
-Is command string:
-- read
-
-**temperature**
-Is the measured temperature value in Celsius degrees.
-
-### std-per-ledg & std-per-ledr
-
-It controls LEDG, LEDR
-
-JsonDpaRequest:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-ledg",
-  "msgid": "<STRING>",
-  "[timeout]": "<INT>",
-  "nadr": "<STRING>",
-  "cmd": "read",
-  "[hwpid]": "<STRING>",
-  "[rcode]": "",
-  "[request]": "",
-  "[request_ts]": "",
-  "[confirmation]": "",
-  "[confirmation_ts]": "",
-  "[response]": "",
-  "[response_ts]": ""
-}  
-```
-
-JsonDpaResponse:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-ledg",
-  "msgid": "<STRING>",
-  "[timeout]": "<INT>",
-  "nadr": "<STRING>",
-  "cmd": "read",
-  "[hwpid]": "<WORD>",
-  "[rcode]": "<BYTE>",
-  "dpaval": "<BYTE>",
-  "[led_state]": "<STRING>",
-  "[request]": "<BINARY>",
-  "[request_ts]": "<TIMESTAMP>",
-  "[confirmation]": "<BINARY>",
-  "[confirmation_ts]": "<TIMESTAMP>",
-  "[response]": "<BINARY>",
-  "[response_ts]": "<TIMESTAMP>",
-  "status": "<STRING>"
-}
-```
-
-**type**
-- std-per-ledg
-- std-per-ledr
-
-**cmd**
-Is command string:
-- off
-- on
-- get
-- pulse
-
-**led_state**
-Is string with the led state:
-- off
-- on
-
-### std-per-frc
-
-Is for FRC commands. Not all features of FRC is implemented to JsonMessages
-
-JsonDpaRequest:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-frc",
-  "msgid": "<STRING>",
-  "[timeout]": "<INT>",
-  "cmd": "<STRING>",
-  "[hwpid]": "<STRING>",
-  "[rcode]": "",
-  "[frc_cmd]": "<STRING>",
-  "[frc_type]": "<STRING>",
-  "[frc_user]": "<INT>",
-  "[user_data]": "<BINARY>",
-  "[request]": "",
-  "[request_ts]": "",
-  "[confirmation]": "",
-  "[confirmation_ts]": "",
-  "[response]": "",
-  "[response_ts]": ""
-}
-```
-
-JsonDpaResponse:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-frc",
-  "msgid": "<STRING>",
-  "[timeout]": "<INT>",
-  "cmd": "<STRING>",
-  "[hwpid]": "<STRING>",
-  "[rcode]": "<BYTE>",
-  "dpaval": "<BYTE>",
-  "[frc_cmd]": "<STRING>",
-  "[frc_type]": "<STRING>",
-  "[frc_user]": "<INT>",
-  "frc_data": "<BINARY>",
-  "[request]": "<BINARY>",
-  "[request_ts]": "<TIMESTAMP>",
-  "[confirmation]": "<BINARY>",
-  "[confirmation_ts]": "<TIMESTAMP>",
-  "[response]": "<BINARY>",
-  "[response_ts]": "<TIMESTAMP>",
-  "status": "<STRING>"
-}
-```
-
-The message has to have predefined **frc_cmd** or the pair **frc_type** and **frc_user** 
-for user-defined FRC commands. If defined **frc_cmd** the pair **frc_type** and **frc_user** 
-in case are ignored and may be omitted.
-
-**cmd**
-Is command string:
-- send
-- extraresult
-- send_selective
-- set_params
-
-**frc_cmd**
-Is predefined FRC command:
-- Prebonding
-- UART_SPI_data
-- AcknowledgedBroadcastBits
-- Temperature
-- AcknowledgedBroadcastBytes
-- MemoryRead
-- MemoryReadPlus1
-- FrcResponseTime
-
-**frc_type**
-Is FRC type:
-
-- get_bit2
-- get_byte
-- get_byte2
-
-**frc_user**
-Number defining user FRC. Starts from zero and it is added to user spans as defined in 
-FRC [documentation](http://www.iqrf.org/DpaTechGuide/#10.9%20User%20FRC%20Codes).
-
-**frc_data**
-Returned data
-
-### std_per_io
-
-Is for IO messages. Just single I/O pin can be controlled for now. Not all features of 
-IO is implemented to JsonMessages.
-
-JsonDpaRequest:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-io",
-  "msgid": "<STRING>",
-  "[timeout]": "<INT>",
-  "nadr": "<STRING>",
-  "cmd": "<STRING>",
-  "[hwpid]": "<STRING>",
-  "[rcode]": "",
-  "port": "<STRING>",
-  "bit": "<INT>",
-  "[inp]": "<BOOL>",
-  "[request]": "",
-  "[request_ts]": "",
-  "[confirmation]": "",
-  "[confirmation_ts]": "",
-  "[response]": "",
-  "[response_ts]": ""
-}
-```
-
-JsonDpaResponse:
-
-```json
-{
-  "ctype": "dpa",
-  "type": "std-per-io",
-  "msgid": "<STRING>",
-  "[timeout]": "<INT>",
-  "nadr": "<STRING>",
-  "cmd": "<STRING>",
-  "[hwpid]": "<STRING>",
-  "[rcode]": "<BYTE>",
-  "dpaval": "<BYTE>",
-  "port": "<STRING>",
-  "bit": "<INT>",
-  "[inp]": "<BOOL>",
-  "[val]": "<BOOL>",
-  "[request]": "<BINARY>",
-  "[request_ts]": "<TIMESTAMP>",
-  "[confirmation]": "<BINARY>",
-  "[confirmation_ts]": "<TIMESTAMP>",
-  "[response]": "<BINARY>",
-  "[response_ts]": "<TIMESTAMP>",
-  "status": "<STRING>"
-}
-```
-
-**cmd**
-Is command string:
-- direction
-- set
-- get
-
-**port**
-It defines port:
-- porta
-- portb
-- portc
-- porte
-- wpub
-- wpue
-
-**bit**
-It defines bit 0-7
-
-**inp**
-If true it is input else output. It is used with command direction 
-
-**val**
-Holds pin state. It is used with command set and get
-
-
-## Predefined standard device types
+### emb-per-thermometer
+### emb-per-ledg & emb-per-ledr
+### emb-per-frc
+### emb_per_io
+...
 
 **Work in progress!**
 
+## Predefined standard perifery types
+
 ### Standard Sensor
-
-The examples bellow are still under discussions. They are rather with "real" values then formal description used in previous chapters. We plan to introduce a repository with standard sensor types and their combination in devices enlisted by producers. Lets consider repository (just for examples bellow - it may be precised later):
-
-**Sensor types**
-
-Sensor  | sid | Value Type | Min | Max | Units
---- | --- | --- | --- | --- | ---
-thermometer | 1 | 2 Bytes |  -2,048 | +2,048 | Celsius
-CO2 | 2 | 2 Bytes | 0 | 32,768 | ppm 
-humidity | 0x80 | 1 Byte | 0 | 118 | % 
-... | ... | ... | ... | ... | ... |
-
-
-**Standard Devices**
-
-Device | HWPID | Manufacturer 
---- | --- | ---
-DD-CSE   | 0x0101 | Microrisc
-PRO1 | 0x0201 | Protronix
-... | ... | ... |
-
-**Sensor Mapping** (relation table between the previous ones)
-
-DEVICE | Bitmap Flag | Sensor | Name 
---- | --- | --- | ---
-PRO1   | 1 | thermometer | Temperature1
-PRO1   | 2 | CO2 | CO2_1
-PRO1   | 4 | humidity | humidity1
-... | ... | ... | ...
-
 
 #### ENUM command
 
@@ -592,12 +276,11 @@ JsonDpaRequest:
 ```json
 {
     "ctype": "dpa",
-    "type": "std-sen",
+    "type": "std-per-sen",
     "nadr": "1",
     "cmd": "ENUM",
-    "device": "PRO1"
+    "device": "PROTRONIX"
 }
-
 ```
 
 JsonDpaResponse:
@@ -605,10 +288,10 @@ JsonDpaResponse:
 ```json
 {
     "ctype": "dpa",
-    "type": "std-sen",
+    "type": "std-per-sen",
     "nadr": "0",
     "cmd": "ENUM",
-    "device": "PRO1",
+    "device": "PROTRONIX",
     "sensors": [
         {
             "type": "Temperature",
@@ -625,7 +308,6 @@ JsonDpaResponse:
     ],
     "status": "NO_ERROR"
 }
-
 ```
 
 #### READ command
@@ -635,17 +317,16 @@ JsonDpaRequest:
 ```json
 {
     "ctype": "dpa",
-    "type": "std-sen",
+    "type": "std-per-sen",
     "nadr": "1",
     "cmd": "READ",
-    "device": "PRO1",
+    "device": "PROTRONIX",
     "sensors": [
         "Temperature1",
         "CO2_1",
         "Humidity1"
     ]
 }
-
 ```
 
 JsonDpaResponse:
@@ -653,14 +334,14 @@ JsonDpaResponse:
 ```json
 {
     "ctype": "dpa",
-    "type": "std-sen",
+    "type": "std-per-sen",
     "nadr": "1",
     "cmd": "READ",
-    "device": "PRO1",
+    "device": "PROTRONIX",
     "sensors": [
         {
             "name": "Temperature1",
-            "value": 3718.8125
+            "value": 37.8125
         },
         {
             "name": "CO2_1",
@@ -673,7 +354,6 @@ JsonDpaResponse:
     ],
     "status": "ERROR_DATA_LEN"
 }
-
 ```
 
 #### READT command
@@ -683,17 +363,16 @@ JsonDpaRequest:
 ```json
 {
     "ctype": "dpa",
-    "type": "std-sen",
+    "type": "std-per-sen",
     "nadr": "1",
     "cmd": "READT",
-    "device": "PRO1",
+    "device": "PROTRONIX",
     "sensors": [
         "Temperature1",
         "CO2_1",
         "Humidity1"
     ]
 }
-
 ```
 
 JsonDpaResponse:
@@ -701,10 +380,10 @@ JsonDpaResponse:
 ```json
 {
     "ctype": "dpa",
-    "type": "std-sen",
+    "type": "std-per-sen",
     "nadr": "1",
     "cmd": "READ",
-    "device": "PRO1",
+    "device": "PROTRONIX",
     "sensors": [
         {
             "type": "Temperature",
@@ -727,7 +406,6 @@ JsonDpaResponse:
     ],
     "status": "NO_ERROR"
 }
-
 ```
 
-to be continued ...
+**Work in progress!**
