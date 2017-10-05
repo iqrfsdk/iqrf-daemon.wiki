@@ -1,19 +1,21 @@
 # CONFIGURATION
 
 It is description of the configuration for main components of IQRF daemon.
+Configuraton can be done via IQRF daemon [webapp](https://github.com/iqrfsdk/iqrf-daemon-webapp).
 
 There are following component files:
 
 - config.json
-- TracerFile.json 
-- IqrfInterface.json
 - BaseService.json
+- IqrfInterface.json
 - UdpMessaging.json
 - MqttMessaging.json
 - MqMessaging.json
 - JsonSerializer.json
 - SimpleSerializer.json
 - Scheduler.json
+- TracerFile.json
+- iqrfapp.json 
 
 *Comments below are not part of the JSON files, they were added only for documentation 
 purposes on the wiki page*
@@ -46,9 +48,9 @@ $ cat config.json
   /* Main configuration components that can be either enabled or disabled */
   "Components": [
     {
-      /* Configure file for daemon logging */
-      "ComponentName": "TracerFile",
-      "Enabled":  true
+      /* Configure parameters for Basic service */
+      "ComponentName": "BaseService",
+      "Enabled": true
     },
     {
       /* Configure interface (SPI, CDC) to IQRF network */
@@ -71,8 +73,8 @@ $ cat config.json
       "Enabled":  true
     },
     {
-      /* Configure scheduler tasks */
-      "ComponentName": "Scheduler",
+      /* Configure parameters for JSON parser */
+      "ComponentName": "JsonSerializer",
       "Enabled":  true
     },
     {
@@ -81,46 +83,18 @@ $ cat config.json
       "Enabled":  true
     },
     {
-      /* Configure parameters for JSON parser */
-      "ComponentName": "JsonSerializer",
+      /* Configure scheduler tasks */
+      "ComponentName": "Scheduler",
       "Enabled":  true
     },
     {
-      /* Configure parameters for Basic service */
-      "ComponentName": "BaseService",
-      "Enabled": true
+      /* Configure file for daemon logging */
+      "ComponentName": "TracerFile",
+      "Enabled":  true
     }
   ]
 }
 ```
-
-## Logger file : TracerFile.json
-
-```bash
-cat TracerFile.json
-{
-  /* Configure logger file path and name if "" stdout is used */
-  "TraceFileName": "/var/log/iqrf-daemon.log",
-  /* Configure file size if <=0 default size 10MB is used */
-  "TraceFileSize": 0,
-  /* logging level - dbg/inf/err */
-  "VerbosityLevel": "dbg"
-}
-```
-
-## Communication Interface to IQRF network : IqrfInterface.json
-
-```bash
-cat IqrfInterface.json
-{
-  /* Configure SPI(/dev/spidevX.Y) or CDC interface (/dev/ttyACMZ); 
-     select X,Y or Z according to your system */
-  "IqrfInterface": "/dev/spidev2.0",
-  /* Default timeout for any DPA transaction */
-  "DpaHandlerTimeout": 500
-}
-```
-
 ## Basic service definition : BaseService.json
 
 ```bash
@@ -137,10 +111,12 @@ $ cat BaseService.json
       "Messaging": "MqMessaging",
       /* Used serializers for a particular instance */
       "Serializers": [
-        "SimpleSerializer",
-        "JsonSerializer"
+        "JsonSerializer",
+        "SimpleSerializer"
       ],
       "Properties": {
+        /* Async messages will be propagated to this channel instance*/
+        "AsyncDpaMessage": true
       }
     },
     {
@@ -150,6 +126,8 @@ $ cat BaseService.json
         "JsonSerializer"
       ],
       "Properties": {
+        /* Async messages will be propagated to this channel instance*/
+        "AsyncDpaMessage": true
       }
     },
     {
@@ -159,9 +137,24 @@ $ cat BaseService.json
         "JsonSerializer"
       ],
       "Properties": {
+        /* Async messages will NOT be propagated to this channel instance*/
+        "AsyncDpaMessage": false
       }
     }
   ]
+}
+```
+
+## Communication Interface to IQRF network : IqrfInterface.json
+
+```bash
+cat IqrfInterface.json
+{
+  /* Configure SPI(/dev/spidevX.Y) or CDC interface (/dev/ttyACMZ); 
+     select X,Y or Z according to your system */
+  "IqrfInterface": "/dev/spidev2.0",
+  /* Default timeout for any DPA transaction */
+  "DpaHandlerTimeout": 500
 }
 ```
 
@@ -390,5 +383,33 @@ $ cat Scheduler.json
       }
     }
   ]
+}
+```
+
+## Logger file : TracerFile.json
+
+```bash
+cat TracerFile.json
+{
+  /* Configure logger file path and name if "" stdout is used */
+  "TraceFileName": "/var/log/iqrf-daemon.log",
+  /* Configure file size if <=0 default size 10MB is used */
+  "TraceFileSize": 0,
+  /* logging level - dbg/inf/war/err */
+  "VerbosityLevel": "dbg"
+}
+```
+
+## IQRF app : iqrfapp.json
+
+```bash
+cat iqrfapp.json
+{
+  /* IQRF app pipe end to listen to - keep it default for IQRF daemon */
+  "LocalMqName": "iqrf-daemon-100",
+  /* IQRF app pipe end to write to - keep it default for IQRF daemon */
+  "RemoteMqName": "iqrf-daemon-110",
+  /* Default timeout of iqrfapp to wait for message reception */
+  "DefaultTimeout": 5000
 }
 ```

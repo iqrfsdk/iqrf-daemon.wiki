@@ -6,7 +6,7 @@ It is description of JSON messages used for communication with IQRF daemon.
 
 ## Data types
 
-Used data types follows generic [JSON](http://json.org/) syntax. The only specialty is coding 
+Used data types follows generic [JSON](http://json.org/) syntax. The only speciality is coding 
 of numbers in hexadecimal representation. JSON doesn't support hexadecimal so the data has to 
 be presented as strings with variable length depending on passed type. The strings can contain 
 the only characters **[0-9,a-f,A-F]** (case insensitive) and separators as declared bellow.
@@ -49,7 +49,7 @@ Example of a message declaration:
 ```
 
 The parameters can be mandatory or optional. If the parameter is optional in the message 
-declaration it is wrapped by `[] ` brackets - `[hwpid]` declared above. 
+declaration it is wrapped by `[]` brackets - `[hwpid]` declared above. 
 
 Valid message instance of the declaration above:
 
