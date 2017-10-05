@@ -121,7 +121,7 @@ Is responded:
   "[request_ts]": "<TIMESTAMP>",
   "[confirmation]": "<BINARY>",
   "[confirmation_ts]": "<TIMESTAMP>",
-  "[response]": "<BINARY>",
+  "response": "<BINARY>",
   "[response_ts]": "<TIMESTAMP>",
   "status": "STATUS_NO_ERROR"
 }
@@ -192,7 +192,7 @@ JsonDpaResponse:
   "[request_ts]": "<TIMESTAMP>",
   "[confirmation]": "<BINARY>",
   "[confirmation_ts]": "<TIMESTAMP>",
-  "[response]": "<BINARY>",
+  "response": "<BINARY>",
   "[response_ts]": "<TIMESTAMP>",
   "status": "<STRING>"
 }
@@ -260,7 +260,7 @@ generic **raw** or **raw-hdp** form.
 ### emb-per-thermometer
 ### emb-per-ledg & emb-per-ledr
 ### emb-per-frc
-### emb_per_io
+### emb-per-io
 ...
 
 **Work in progress!**
@@ -289,7 +289,7 @@ JsonDpaResponse:
 {
     "ctype": "dpa",
     "type": "std-per-sen",
-    "nadr": "0",
+    "nadr": "1",
     "cmd": "ENUM",
     "device": "PROTRONIX",
     "sensors": [
