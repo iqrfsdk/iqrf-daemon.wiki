@@ -35,16 +35,16 @@ The parameters special for a particular message type are described in following 
  in the counterpart JsonDpaResponse. Then it can be used by the sender to match outgoing and 
  incoming messages.
 
-- `"nadr": "<STRING>"`
+- `"nadr": "<WORD>"`
  is the node address as defined in "foursome".
 
-- `"pnum": "<STRING>"`
+- `"pnum": "<BYTE>"`
  is periphery number as defined in "foursome".
 
-- `"pcmd": "<STRING>"`
+- `"pcmd": "<BYTE>"`
  is periphery command as defined in "foursome".
 
-- `"hwpid": "<STRING>"`
+- `"hwpid": "<WORD>"`
  is hardware profile identification as defined in "foursome". It can be optional, in this case 
  the default value is `ffff`.
 
@@ -210,10 +210,10 @@ JsonDpaRequest:
   "type": "raw-hdp",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<STRING>",
-  "pnum": "<STRING>",
-  "pcmd": "<STRING>",
-  "[hwpid]": "<STRING>",
+  "nadr": "<WORD>",
+  "pnum": "<BYTE>",
+  "pcmd": "<BYTE>",
+  "[hwpid]": "<WORD>",
   "[rcode]": "",
   "[rdata]": "<BINARY>",
   "[request]": "",
@@ -233,10 +233,10 @@ JsonDpaResponse:
   "type": "raw-hdp",
   "msgid": "<STRING>",
   "[timeout]": "<INT>",
-  "nadr": "<STRING>",
-  "pnum": "<STRING>",
-  "pcmd": "<STRING>",
-  "hwpid": "<STRING>",
+  "nadr": "<WORD>",
+  "pnum": "<BYTE>",
+  "pcmd": "<BYTE>",
+  "hwpid": "<WORD>",
   "[rcode]": "<BYTE>",
   "dpaval": "<BYTE>",
   "[rdata]": "<BINARY>",
