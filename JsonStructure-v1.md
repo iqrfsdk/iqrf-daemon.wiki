@@ -17,11 +17,11 @@ These names of the data types are used:
 - **BOOL** boolean value
 - **FLOAT** float value 
 - **STRING** generic string value
-- **BYTE** Byte value coded as 2 hexadecimal characters, e.g `1f`
-- **WORD** Word (16 bits) value coded as 4 hexadecimal characters, e.g `a41f`
+- **BYTE** Byte value coded as max. 2 hexadecimal characters, e.g `"1f"` (coded as JSON string)
+- **WORD** Word (16 bits) value coded as max. 4 hexadecimal characters, e.g `"a41f"` (coded as JSON string)
 - **BINARY** binary data coded as a variable number of 2 character pairs separated by dot 
-or space, e.g. `00.00.06.03.ff.ff` is equivalent to `00 00 06 03 ff ff`
-- **TIMESTAMP** YYYY-MM-DD HH:MM:SS.MS
+or space, e.g. `"00.00.06.03.ff.ff"` is equivalent to `"00 00 06 03 ff ff"` (coded as JSON string)
+- **TIMESTAMP** YYYY-MM-DDTHH:MM:SS.MS  e.g. `"2017-12-20T20:21:05.123"` (coded as JSON string)
 
 Complex data types:
 
@@ -69,7 +69,7 @@ Valid message instance of the declaration above:
 `hwpid` is there, but can be ommitted as it is optional.
 
 Note there is a little trick to satisfy embedded JSON format syntax check of MarkDown used 
-in this document. Compare declaration: `"node": "<INT>"` and the instance: `"node": 1`. 
+in this document. Compare declaration: `"timeout": "<INT>"` and the instance: `"timeout": 1`. 
 Value 1 is JSON number, so it is not quoted by `""` but we use `"<INT>"` in the declaration.
 
 ## Categories
